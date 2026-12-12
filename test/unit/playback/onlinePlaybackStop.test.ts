@@ -85,9 +85,6 @@ const { notifyPlaybackFailed } = await import('@/services/hostExtensionHooks');
 const { askForSong, askedSongKeyRef, dropPlaysInFlight, startOfAskedSong } = await import('@/components/app/playback/currentSong');
 const { mediaFailureOf, onlineFailureOf } = await import('@/services/onlineMusic/failure/onlineFailureCase');
 const { useLoginWindowStore } = await import('@/components/login/loginWindowStore');
-const { neteaseAnswerError } = await import('../../../sources/netease/core/neteaseFailure');
-// The NetEase source's errors are made through its env (createSource): the core is made for that.
-await (await import('../helpers/neteaseSource')).createNeteaseCore();
 const { hifiTransport } = await import('@/services/hifi/hifiPlayback');
 const notified = vi.mocked(notifyPlaybackFailed);
 const getSongReplacement = vi.mocked(omni.getSongReplacement);
@@ -180,7 +177,7 @@ describe('online playback stop conditions', () => {
     it.each([
         ['region-restricted', 'status.songRegionRestricted'],
         ['sign-in-needed', 'failure.signInNeeded'],
-        ['preview-only', 'status.songPreviewOnly'],
+        ['preview-only', 'status.accountLimited'],
         ['subscription-required', 'status.songSubscriptionRequired'],
         ['purchase-required', 'status.songPurchaseRequired'],
         ['entitlement-required', 'status.songEntitlementRequired'],
@@ -198,15 +195,16 @@ describe('online playback stop conditions', () => {
         expect(getSongReplacement).not.toHaveBeenCalled();
     });
 
-    // It used to come back as an empty address, and the song was skipped as taken down.
-    it('stops with the sign-in message when NetEase answers 301 for the address', async () => {
-        const error = neteaseAnswerError({ code: 301, msg: '需要登录' }, 'the song URL');
-        loader.mockResolvedValue({ kind: 'unavailable', failure: onlineFailureOf({ operation: 'audio', providerId: 'netease' }, { error }) });
+    // A source that says the address needs a sign-in (NetEase's 301 used to come back as an empty address, and the song
+    // was skipped as taken down): the queue stops and offers the sign-in, it does not count down to the next song.
+    it('stops with the sign-in message when the source says the address needs a sign-in', async () => {
+        const error = new OnlineProviderError('auth-required', '需要登录', 'bodian');
+        loader.mockResolvedValue({ kind: 'unavailable', failure: onlineFailureOf({ operation: 'audio', providerId: 'bodian' }, { error }) });
         const queue = controller();
         await queue.playSong(songs[0], songs);
         expect(queue.pause).toHaveBeenCalledOnce();
         expect(window.setTimeout).not.toHaveBeenCalled();
-        expect(message()).toMatchObject({ text: 'failure.signInNeeded', actionLabel: 'failure.signIn', providerId: 'netease' });
+        expect(message()).toMatchObject({ text: 'failure.signInNeeded', actionLabel: 'failure.signIn', providerId: 'bodian' });
     });
 
     it.each(['account-refused', 'not-configured'] as const)('offers the platform setup checklist for %s where the platform has one', async (caseId) => {
@@ -535,7 +533,7 @@ describe('skip unplayable songs setting', () => {
         audioSettings.autoSkipUnplayable = true;
         const queue = controller();
         queue.skipAfterPlaybackFailure(failureOf('preview-only'), { failedSongKey: getPlaybackSongKey(songs[0]) });
-        expect(message()).toMatchObject({ text: 'status.songPreviewOnly', cancelLabel: 'status.cancel', countdown: { text: 'failure.skipCountdown' } });
+        expect(message()).toMatchObject({ text: 'status.accountLimited', subtitle: 'status.songPreviewOnly', cancelLabel: 'status.cancel', countdown: { text: 'failure.skipCountdown' } });
         expect(queue.pause).not.toHaveBeenCalled();
 
         message()?.onCancel?.();
@@ -543,7 +541,7 @@ describe('skip unplayable songs setting', () => {
         expect(queue.pause).toHaveBeenCalledOnce();
         expect(queue.shouldAutoPlayRef.current).toBe(false);
         expect(usePlaybackStore.getState().playerState).toBe(PlayerState.PAUSED);
-        expect(message()).toMatchObject({ text: 'status.songPreviewOnly' });
+        expect(message()).toMatchObject({ text: 'status.accountLimited' });
         expect(notified).toHaveBeenCalledOnce();
         expect(notified).toHaveBeenCalledWith(expect.objectContaining({ reason: 'preview-only', phase: 'mid-playback', willAutoSkip: true }));
     });

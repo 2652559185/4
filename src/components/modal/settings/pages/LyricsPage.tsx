@@ -12,7 +12,7 @@ import { setStatusMessage } from '../../../../stores/useStatusMessageStore';
 import { DEFAULT_LOCAL_LYRIC_FORMAT_ORDER, isSameLocalLyricFormatOrder, type LocalLyricFileFormat } from '../../../../utils/lyrics/localLyricFormatOrder';
 import { getLyricProviderPreferenceLabel } from '../../../../utils/lyrics/lyricSourceLabels';
 import { DEFAULT_PREFERRED_LYRIC_SOURCE, buildLyricSourceOrder } from '../../../../utils/lyrics/sourcePriority';
-import { Button, FoldedGroup, Group, OrderList, Reveal, Row, Segmented, Select, Toggle, Value, option, type SettingsGroupDef, type SettingsOptionDef } from '../kit';
+import { Button, FoldedGroup, Group, OrderList, Reveal, Row, Select, Toggle, Value, option, type SettingsGroupDef, type SettingsOptionDef } from '../kit';
 import { useSettingsPage } from './settingsPageContext';
 
 // src/components/modal/settings/pages/LyricsPage.tsx
@@ -29,7 +29,6 @@ const O = {
     autoBest: option(SOURCE, 'autoUseBestLyric', 'options.autoUseBestLyric'),
     matchPriority: option(SOURCE, 'lyricMatchPriority', 'settings.lyricMatchPriority'),
     keepProviderWordTiming: option(SOURCE, 'keepProviderWordTiming', 'options.keepProviderWordTiming'),
-    localPriority: option(SOURCE, 'localLyricsPriority', 'options.localLyricsPriority'),
     globalOffset: option(ADJUST, 'globalLyricTimelineOffset', 'options.globalLyricTimelineOffset'),
     filter: option(ADJUST, 'lyricFilterRegex', 'options.lyricFilterRegex'),
     autoAiSegmentation: option(WORDS, 'autoAiLyricSegmentation', 'options.autoAiLyricSegmentation'),
@@ -43,6 +42,8 @@ const CROSS_SOURCE_SKIP_REASON_KEYS: Readonly<Record<CrossSourceSkipReason, stri
     'runtime-unavailable': 'options.crossSourceSkipRuntimeUnavailable',
     'needs-account': 'options.crossSourceSkipNeedsAccount',
     'matching-only': 'options.crossSourceSkipMatchingOnly',
+    'fallback-off': 'options.crossSourceSkipFallbackOff',
+    'fallback-paused': 'options.crossSourceSkipFallbackPaused',
 };
 
 export const OPTIONS: SettingsOptionDef[] = Object.values(O);
@@ -54,14 +55,12 @@ const LyricsPage: React.FC = () => {
         autoBest: state.autoUseBestLyric,
         preferredSource: state.preferredAlternativeLyricSource,
         keepProviderWordTiming: state.keepProviderWordTiming,
-        localPriority: state.localLyricsPriority,
         formatOrder: state.localLyricFormatOrder,
         globalOffsetMs: state.globalLyricTimelineOffsetMs,
         autoAiSegmentation: state.autoAiLyricSegmentation,
         setAutoBest: state.handleToggleAutoUseBestLyric,
         setPreferredSource: state.handleSetPreferredAlternativeLyricSource,
         setKeepProviderWordTiming: state.handleToggleKeepProviderWordTiming,
-        setLocalPriority: state.handleSetLocalLyricsPriority,
         setFormatOrder: state.handleSetLocalLyricFormatOrder,
         setAutoAiSegmentation: state.handleToggleAutoAiLyricSegmentation,
     })));
@@ -145,20 +144,6 @@ const LyricsPage: React.FC = () => {
                 </Row>
                 <Row option={O.keepProviderWordTiming} note={t('options.keepProviderWordTimingDesc')}>
                     <Toggle checked={lyric.keepProviderWordTiming} onChange={lyric.setKeepProviderWordTiming} />
-                </Row>
-                <Row
-                    option={O.localPriority}
-                    hint={t(lyric.localPriority === 'local' ? 'options.localLyricsPriorityLocalDesc' : 'options.localLyricsPriorityOnlineDesc')}
-                    note={t('options.localLyricsPriorityDesc')}
-                >
-                    <Segmented
-                        value={lyric.localPriority}
-                        options={[
-                            { value: 'local', label: t('options.localLyricsPriorityLocal') },
-                            { value: 'online', label: t('options.localLyricsPriorityOnline') },
-                        ]}
-                        onChange={lyric.setLocalPriority}
-                    />
                 </Row>
             </Group>
 

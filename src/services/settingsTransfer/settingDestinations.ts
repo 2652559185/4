@@ -282,6 +282,11 @@ export const SETTING_DESTINATIONS: Readonly<Record<string, SettingDestination>> 
     'folia_cache_size': bundle('storage', 'number'),
     'folia_media_cache_limit_gb': bundle('storage', 'number'),
     'local_library_auto_scan': bundle('storage', 'boolean'),
+    'local_library_auto_match_lyrics': bundle('storage', 'boolean'),
+    'local_library_auto_match_title': bundle('storage', 'boolean'),
+    'local_library_auto_match_artists': bundle('storage', 'boolean'),
+    'local_library_auto_match_album': bundle('storage', 'boolean'),
+    'local_library_auto_match_cover': bundle('storage', 'boolean'),
 
     // 桌面。The tray, window and wallpaper switches are the main process's own values: it sends
     // them on launch and setDesktopPreferenceSnapshot writes them over localStorage, so a value
@@ -398,6 +403,7 @@ export const SETTING_DESTINATIONS: Readonly<Record<string, SettingDestination>> 
     'folia_last_seen_ponder_onboarding_version': local('onboarding progress of this install'),
     'folia_ponder_seen': local('onboarding progress of this install'),
     'library_suite_prompt_seen': local('onboarding progress of this install'),
+    'folia_external_source_notices': local('which notices about sources Folia no longer ships this install answered'),
     // 会话与运行态
     'active_online_provider_id': local('the account session this install is on'),
     'folia_playback_source': local('what is playing right now'),

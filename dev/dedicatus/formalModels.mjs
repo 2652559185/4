@@ -34,9 +34,39 @@ export const FORMAL_MODELS = [
         invariants: '只有最新的、没被作废的播放答 yes；onceShown 在更新的播放都放弃后回到 yes；key 是最近那次还站着的询问的歌，没有就是亮着的歌；撤回询问和 replaceShownSong 不动更新的询问（同一首歌再播一次也算）；恢复被任何新询问或作废顶掉',
     },
     {
+        module: 'src/hooks/useElectronVideoExportController.ts',
+        model: 'test/formal/videoExportRetry.model.test.ts',
+        invariants: '已有有效数据后不重试、停止或取消后不再开录、曲目更换不影响新曲、录到歌曲结尾后队列换歌不作废这次录制、文件与音视频资源最终释放',
+    },
+    {
         module: 'src/services/analysis/scheduler.ts',
         model: 'test/formal/analysisScheduler.model.test.ts',
         invariants: '同一时刻最多一个单元在跑；每个单元只回答一次；暂停的留着、不要的答 null；按期限余量、紧急度、先后的顺序交出；让帧档位只在 0、1、2、4、8 之间走，等过才交；出错或丢弃后不会一直占着',
+    },
+    {
+        module: 'src/components/external-sources/externalSourcesNotice.ts',
+        model: 'test/formal/externalSourcesNotice.model.test.ts',
+        invariants: '安装中与移除中互斥：移除中别的回答不起作用也关不掉，安装中（不论谁发起的）不能移除、也不在装着时清除它；每个音源的回答最多记一次，失败、社区模组没答应、清除被拒都不记，之后关掉也不记；提示发起的安装装上了就记 installed，中途关掉也照常记并用提示条说结果；清除成功或部分成功记 removed 并轮到下一个；队列与 status 一致；下载和清除都了结后不停在安装中、移除中',
+    },
+    {
+        module: 'src/components/external-sources/externalSourceInstall.ts',
+        model: 'test/formal/externalSourcesNotice.model.test.ts',
+        invariants: '同一音源同时最多一次下载，后来的请求并进正在进行的那次；running 就是在路上的下载，结束（成败）都会放开',
+    },
+    {
+        module: 'src/services/localMetadataFillQueue.ts',
+        model: 'test/formal/localMetadataFillQueue.model.test.ts',
+        invariants: '同一首同时最多一次在跑，同时在跑的不超过并发数，名额空着又有能跑的歌时一定开跑；取消或关掉之后不开跑新的、在跑的都 abort、等着的和重试计时器清空；放弃一首只 abort、移出那一首；no-match 不自己重试；failed 退避重试、连续三次后不再重试，已重新入队的不另排重试；abort 的那次结果作废；放着不管最终停下',
+    },
+    {
+        module: 'src/services/localMetadataFill.ts',
+        model: 'test/formal/localMetadataFillWrites.model.test.ts',
+        invariants: '还原、取消、全关之后，之前开始的那次不再写库、不再写封面缓存（在跑的都已 abort，写库在事务里看 signal）；每次写库和下载都带着那次运行的 signal；全关时不发搜索和封面下载；封面缓存里有的在线封面，库里这首一定还显示着',
+    },
+    {
+        module: 'src/services/onlineMusic/sourceReadiness.ts',
+        model: 'test/formal/sourcesSettled.model.test.ts',
+        invariants: 'sourcesSettledNow 为真当且仅当最新的主等待和全部附加等待都已了结，被替掉的旧主等待晚到不算数；此刻调用 builtinSourcesSettled 微任务跑完即 resolve 当且仅当 sourcesSettledNow 为真；订阅者听到的最后一个值是现值、每次都是变化；等待都了结后已稳定',
     },
 ];
 

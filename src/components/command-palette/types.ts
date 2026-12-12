@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 import type { SearchKind, SearchReturnView, SearchSource } from '../../stores/useSearchNavigationStore';
 import type { LocalLibraryDisplayCatalog } from '../../services/playbackAdapters';
 import type { NebbiaBehind, NebbiaGlass } from '../visualizer/nebbia/types';
-import type { HomeViewTab, LatentBackgroundTuning, LocalSong, LyricData, PlayerState, ReplayGainMode, SongResult, StatusMessage, SubtitleContentMode, VisualizerMode, VisualizerBackgroundMode, MonetBackgroundTuning, SmartBeatMode } from '../../types';
+import type { HomeViewTab, LatentBackgroundTuning, LocalSong, LyricData, PlayerState, ReplayGainMode, SongResult, StatusMessage, SubtitleContentMode, VisualizerMode, VisualizerBackgroundMode, MonetBackgroundTuning, NomandBackgroundTuning, SmartBeatMode } from '../../types';
 import type { LyricSegmentationRecord, LyricSegmentationSource } from '../../types/lyricSegmentation';
 import type { AppLanguagePreference } from '../../i18n/config';
 import type { PanelTab } from '../UnifiedPanel';
@@ -27,6 +27,7 @@ import type { CommandPaletteSurface } from './surfaces/types';
 import type { CommandSyntaxSpec } from './syntax/types';
 import type { PlaybackEntryView } from '../../stores/usePlaybackEntryViewStore';
 import type { GpuPreference } from '../../stores/useDesktopSettingsStore';
+import type { LocalSongAutoMatchSettingKey } from '../../stores/useLocalLibrarySettingsStore';
 import type { PonderHintVisibility } from '../../types/ponder';
 import type { LibraryWallLook } from '../../utils/libraryWallLook';
 import type { LibraryWallSeamStyle } from '../../utils/libraryWallSeamStyle';
@@ -374,12 +375,28 @@ export type CommandPaletteSettingsContext = {
      */
     canAutoScanLocalLibrary: () => boolean;
     toggleLocalLibraryAutoScan: () => void;
+    /** One of the 本地曲库 page's online fill switches (useLocalLibrarySettingsStore): flips the stored value. */
+    toggleLocalLibraryAutoMatch: (key: LocalSongAutoMatchSettingKey) => void;
+    /**
+     * Whether "match all missing" can do anything now (a metadata switch on, a source to ask). A getter: switches and
+     * sources change while the palette is open. The page's button asks the same predicate (canFillMissingLocalMetadata).
+     */
+    canFillMissingLocalMetadata: () => boolean;
+    /** Queues every local song that misses a switched-on field; resolves to how many were queued. */
+    fillMissingLocalMetadata: () => Promise<number>;
+    /**
+     * Opens the 本地曲库 page with its "restore all to the file's metadata" confirm dialog up. The restore cannot be
+     * undone, so the palette only asks; the page's dialog runs it.
+     */
+    requestRestoreLocalMetadata: () => void;
     /**
      * Whether listening reports can be turned on at all - a provider takes them and its
      * account is signed in. A getter because signing in and out changes the answer while the palette
      * is open, and the settings panel gates its toggle on the same predicate.
      */
     canReportPlayback: () => boolean;
+    /** Whether any source takes listening reports at all: without one the setting is not offered (plan §7.1). */
+    offersPlaybackReport: () => boolean;
     togglePlaybackReport: () => void;
     /** 自动 AI 分词: segment songs with no saved split by themselves (issue #960). */
     toggleAutoAiLyricSegmentation: () => void;
@@ -524,6 +541,7 @@ export type CommandPaletteVisualizerContext = {
     setVisualizerBackgroundMode: (mode: VisualizerBackgroundMode) => void;
     setMonetBackgroundTuning: (patch: Partial<MonetBackgroundTuning>) => void;
     setLatentBackgroundTuning: (patch: Partial<LatentBackgroundTuning>) => void;
+    setNomandBackgroundTuning: (patch: Partial<NomandBackgroundTuning>) => void;
     /** 雾笺: the next window scene (the front glass changes to that scene's usual pair, as in its settings) and the next front glass; each returns what it switched to. */
     cycleNebbiaBehind: () => NebbiaBehind;
     cycleNebbiaGlass: () => NebbiaGlass;
