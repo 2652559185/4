@@ -56,17 +56,52 @@ export const FORMAL_MODELS = [
     {
         module: 'src/services/localMetadataFillQueue.ts',
         model: 'test/formal/localMetadataFillQueue.model.test.ts',
-        invariants: '同一首同时最多一次在跑，同时在跑的不超过并发数，名额空着又有能跑的歌时一定开跑；取消或关掉之后不开跑新的、在跑的都 abort、等着的和重试计时器清空；放弃一首只 abort、移出那一首；no-match 不自己重试；failed 退避重试、连续三次后不再重试，已重新入队的不另排重试；abort 的那次结果作废；放着不管最终停下',
+        invariants: '同一首同时最多一次在跑，同时在跑的不超过并发数，名额空着又有能跑的歌时一定开跑；取消或关掉之后不开跑新的、在跑的都 abort、等着的和重试计时器清空；放弃一首只 abort、移出那一首；no-match 不自己重试；failed 退避重试、连续三次后不再重试，已重新入队的不另排重试；abort 的那次结果作废；连续失败的不同的歌到阈值就熔断暂停（同一首再失败不加长这一串，队列报的这一串和规格的账一致），暂停时不开跑，这一串里和暂停里没被放过的歌的失败撤回（不计次、不排重试、回去排队、如实告知），每首最多放过一次，这一串只在一轮之内累计，取消和关掉解除暂停；暂停指数退避，成功之前只增不减、不超过上限，熔断时没有能撤回的、且撤回后无事可做或上次暂停已到上限，或上限那一档暂停满两次，就结束这一轮（记作音源连不上）；暂停时一定还有事可做，上次熔断后没有回答就跑完的一轮也记作连不上；进度 0 ≤ completed ≤ total 且 total − completed 不少于在等加没 abort 的在跑；放着不管都成功时最终停下，都失败（暂停照常放行）时这一轮在有限步内结束，每首要么放弃要么没失败；曲库无限大（每首了结前当新歌再入队）都失败时也在有限步内结束，最多暂停 1000、2000、2000 三次（不插队的那一遍，本机约 2 分钟）',
+    },
+    {
+        module: 'src/services/localMetadataFillQueue.ts',
+        model: 'test/formal/localMetadataFillQueuePriority.model.test.ts',
+        invariants: '插队那一遍（a、b 入队，c 插队、开始播放时撤回插队、名单为空时回到普通位置，约 16 万个状态，本机单独跑约 2.5 分钟）：插队的歌排在等着的最前面，还能跑却在等时没插队的不开跑（插队的歌不会饿着），插队只挪位置（失败次数和放过一次不从头算），正在跑的（没 abort）、等重试的、关着时、和空闲时上一轮停下或连不上都不动；撤回插队和空名单只把还在等的插队歌排到最后；开跑时是插队的那首被熔断撤回失败或在暂停里失败、回去排队时回到最前面（开始播放后、或不在插队名单里了就不算）；不插队那一遍的各条在这一遍里照样成立（几首插队之间后插的在前、名单换了之后旧的插队回到普通位置由单测查）',
+    },
+    {
+        module: 'src/services/lyricPrematch.ts',
+        model: 'test/formal/lyricPrematch.model.test.ts',
+        invariants: '播放来取时，同一组输入的预匹配在跑或新鲜就不另发请求，否则只发自己的一个；预匹配在同一组输入在跑或新鲜、或播放占着这首时不另发；播放拿到的结果总是同一组输入的，预匹配没找到的不交给播放，只在它自己那次请求失败时报错（预匹配失败或没找到就改问自己的）；放掉之后只剩播放占着的，留着这首时什么都不动；在等的播放总有一个在跑的请求；放着不管（请求都命中、都没找到或都失败）时每次播放都有了结果',
     },
     {
         module: 'src/services/localMetadataFill.ts',
         model: 'test/formal/localMetadataFillWrites.model.test.ts',
-        invariants: '还原、取消、全关之后，之前开始的那次不再写库、不再写封面缓存（在跑的都已 abort，写库在事务里看 signal）；每次写库和下载都带着那次运行的 signal；全关时不发搜索和封面下载；封面缓存里有的在线封面，库里这首一定还显示着',
+        invariants: '还原、取消、全关之后，之前开始的那次不再写库、它的封面不再开始下载、不再写封面缓存（在跑的都已 abort，写库在事务里看 signal，封面那一路一起放弃）；还原忘掉存着的自动匹配并记成 restored，还原前开始的那次写不进匹配；还原过的歌在读库晚于还原的带 force 入队或文件变化之前补缺不再碰它，入队（带不带 force 都一样）读在还原前、排进在还原后也一样；每次写库和下载都带着 signal；全关时不发搜索和封面下载；封面缓存里有的在线封面，库里这首一定还显示着，同一首先后两张封面只留后一张；决定写缓存的那一刻库里显示着这张；库里不再显示的封面（还原、取消、全关、只关封面开关、文件变了），还在下的、还在写缓存的都已 abort',
+    },
+    {
+        module: 'src/services/localMetadataCoverLane.ts',
+        model: 'test/formal/localMetadataCoverLane.model.test.ts',
+        invariants: '同一首同时最多一个在下，同时在下的不超过并发数，名额空着又有能下的歌时一定开下、加急的先开；同一首最多一张在等且是最后要的那张，不是最后要的那张还在下的都已 abort；放弃一首只 abort、作废那一首，指定了谁就只动那人要的；取消（指定了谁就只取消那人的）之后没有那些在等的、在下的都 abort、不开下那些新的，别人的不受影响；按人报的进度和状态对得上；每次要的封面恰好结束一次且结果对（abort 过的一律 dropped）；放着不管最终停下',
     },
     {
         module: 'src/services/onlineMusic/sourceReadiness.ts',
         model: 'test/formal/sourcesSettled.model.test.ts',
         invariants: 'sourcesSettledNow 为真当且仅当最新的主等待和全部附加等待都已了结，被替掉的旧主等待晚到不算数；此刻调用 builtinSourcesSettled 微任务跑完即 resolve 当且仅当 sourcesSettledNow 为真；订阅者听到的最后一个值是现值、每次都是变化；等待都了结后已稳定',
+    },
+    {
+        module: 'src/services/lyricFallback/gate.ts',
+        model: 'test/formal/lyricFallbackGate.model.test.ts',
+        invariants: '同一平台同时在跑的不超过并发数，在跑的就是没了结的请求；开始的间隔和窗口内次数不超限；熔断开着时不开始、没有排着的，半开时只在空着时放一个试探，只有回答能关上它、试探的其他失败不动它；先开始最急的（前台、预取、后台）；算数的限流失败打开熔断；留着的回答直接给、不发请求；每个调用只回答一次，前台和预取调用到时限就有回答；放着不管都有回答、最终静止（熔断关着或半开等下一次）；模组连续两次算数的失败才暂停，暂停只在到期时结束、到期就回模组',
+    },
+    {
+        module: 'src/components/app/playback/start/refreshShownLocalSong.ts',
+        model: 'test/formal/shownLocalSongRefresh.model.test.ts',
+        invariants: '都回来后若还在放这首，显示的封面是最新记录要的那张、当前歌由最新记录建出；换歌后不再写歌、队列和封面；取来没显示的图都已 revoke；记下的封面来源就是显示的那张的；放着不管不留没回来的读和取图',
+    },
+    {
+        module: 'src/components/app/local-song-edit/localSongEdit.ts',
+        model: 'test/formal/shownLocalSongRefresh.model.test.ts',
+        invariants: '可还原的答案总记在正在放的歌名下；有答案时它来自回来时仍是最后一次的读，旧读晚回来不覆盖；读都回来后答案就是最后一次读的',
+    },
+    {
+        module: 'src/stores/useStatusMessageStore.ts',
+        model: 'test/formal/statusMessageStore.model.test.ts',
+        invariants: 'key 不重复，最多 5 张，每个频道最多一张；了结过的加载器不以 loading 留在栈里、也不晚些冒出来；取消只拿掉自己那张；完成、失败把自己那张原地变成结果、key 不变，不论它压在第几层；都了结、计时器放完后没有常驻的 loading 卡；只看栈顶、频道不去重这两种回退模型都抓得到',
     },
 ];
 
