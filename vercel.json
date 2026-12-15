@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "ignoreCommand": "git rev-parse --verify -q HEAD^ >/dev/null && git diff --quiet HEAD^ HEAD -- . ':(exclude)docs/CODEMAP.md'",
   "rewrites": [
-    { "source": "/api/qq/:path*", "destination": "/api/qq?path=/:path*" }
+    { "source": "/api/qq/:path*", "destination": "/api/qq?path=/:path*" },
+    { "source": "/api/kg-audio/:path*", "destination": "/api/kg-audio?path=/:path*" }
   ],
   "proxy": {
     "entrypoint": "middleware.ts"
