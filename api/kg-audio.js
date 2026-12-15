@@ -17,6 +17,40 @@ export const config = { runtime: 'edge' };
 /** 只放行酷狗音频节点，避免 Open Proxy。 */
 const ALLOWED_HOST = /^fs\.[a-z0-9.-]+\.kugou\.com$/i;
 
+/** 允许引用音频的站点：默认本站；要加自建域名用 KG_AUDIO_ALLOWED_ORIGINS 追加（逗号分隔）。 */
+const DEFAULT_ALLOWED_ORIGINS = ['https://www.265255.xyz', 'https://265255.xyz'];
+
+const allowedOrigins = () => {
+  const extra = (process.env.KG_AUDIO_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return new Set([...DEFAULT_ALLOWED_ORIGINS, ...extra]);
+};
+
+const originOf = (value) => {
+  try {
+    return new URL(value).origin;
+  } catch {
+    return '';
+  }
+};
+
+/**
+ * 只让本站页面用这个反代。
+ *
+ * 别的站点把地址嵌进页面时，浏览器会带对方的 Referer，这里直接拒，避免被当免费音频 CDN。
+ * 没有 Referer 也不带 sec-fetch-site 的请求（地址栏直开、curl 调试）放行——否则排查很麻烦，
+ * 而这类请求本来也拿不到地址（需要先有带签名的播放地址）。
+ */
+const isAllowedCaller = (request) => {
+  const referer = request.headers.get('referer');
+  if (referer) return allowedOrigins().has(originOf(referer));
+  const site = request.headers.get('sec-fetch-site');
+  if (site) return site === 'same-origin' || site === 'same-site';
+  return true;
+};
+
 /** 单次最多回传 1 MB：开放的 Range 会被收窄，避免一个请求拖整首歌。 */
 const WINDOW = 1024 * 1024;
 
@@ -35,6 +69,10 @@ const FORWARD_HEADERS = [
 export default async function handler(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('method not allowed', { status: 405 });
+  }
+
+  if (!isAllowedCaller(request)) {
+    return new Response('origin not allowed', { status: 403 });
   }
 
   const url = new URL(request.url);
@@ -85,8 +123,9 @@ export default async function handler(request) {
     const value = upstream.headers.get(key);
     if (value) out.set(key, value);
   }
-  // 地址里带设备指纹和过期时间，不做缓存。
-  out.set('cache-control', 'no-store');
+  // 地址里带设备指纹和过期时间，同一地址的字节是稳定的：让浏览器自己存 5 分钟，
+  // 拖动进度时不必每次回源。用 private 不让 CDN 缓存，避免不同 Range 命中同一份内容。
+  out.set('cache-control', 'private, max-age=300');
   out.set('access-control-allow-origin', '*');
 
   return new Response(upstream.body, { status: upstream.status, headers: out });
