@@ -39,16 +39,16 @@ jobs:
           git checkout main
           git reset --hard origin/main
 
-          # 记录 merge 前的本地 HEAD（.github/workflows 以此为准）
+          # 记录 merge 前的本地 HEAD（整个 .github 以此为准）
           BEFORE=$(git rev-parse HEAD)
 
           if ! git merge upstream/main --allow-unrelated-histories --no-edit; then
             echo "Merge conflict, resolving..."
             
-            # 1) .github/workflows 的冲突：一律标记为删除
+            # 1) .github 的冲突：整个目录不跟上游走，冲突一律标记为删除，稍后从 BEFORE 整体还原
             while IFS= read -r f; do
               git rm -f -- "$f" >/dev/null 2>&1 || true
-            done < <(git diff --name-only --diff-filter=U -- .github/workflows)
+            done < <(git diff --name-only --diff-filter=U -- .github)
 
             # 2) vercel.json 保留本地版本；若本地已删除则保持删除
             while IFS= read -r f; do
@@ -67,20 +67,22 @@ jobs:
               exit 1
             fi
 
-            git commit -m "merge upstream (keep local workflows and vercel.json)"
+            git commit -m "merge upstream (keep local .github and vercel.json)"
           fi
 
-          # ====== 强制把 .github/workflows 恢复成 BEFORE 的状态 ======
-          git rm -r --cached --ignore-unmatch .github/workflows >/dev/null 2>&1 || true
-          rm -rf .github/workflows
+          # ====== 强制把整个 .github 恢复成 BEFORE 的状态 ======
+          # 上游的 workflow、triage 脚本、issue 模板一律不要：
+          # 本仓库只用同步工作流，也不跑上游的 issue 自动分诊。
+          git rm -r --cached --ignore-unmatch .github >/dev/null 2>&1 || true
+          rm -rf .github
 
-          if [ -n "$(git ls-tree -r --name-only "$BEFORE" -- .github/workflows)" ]; then
-            git checkout "$BEFORE" -- .github/workflows
+          if [ -n "$(git ls-tree -r --name-only "$BEFORE" -- .github)" ]; then
+            git checkout "$BEFORE" -- .github
           fi
 
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "keep local workflows (do not sync upstream .github/workflows)"
+            git commit -m "keep local .github (do not sync upstream .github)"
           fi
 
           # ====== 音频反代校验：文件、ESM 语法、vercel rewrite 缺一不可，失败则不推送 ======
