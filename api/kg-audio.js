@@ -53,8 +53,10 @@ export default async function handler(request) {
   const extra = params.toString();
   const upstreamUrl = `http://${host}/${path}${extra ? `?${extra}` : ''}`;
 
-  // 把开放 Range 收窄成 1 MB 窗口；上游返回 206 + Content-Range，浏览器会自行续请求。
+  // 客户端带了 Range 才收窄成 1 MB 窗口；没带就整段透传，
+  // 避免给一个没要 Range 的请求回 206（不合规范，部分客户端会直接判失败）。
   const rangeMatch = (request.headers.get('range') || '').match(/bytes=(\d+)-(\d*)/);
+  const hasRange = Boolean(rangeMatch);
   const start = rangeMatch ? Number(rangeMatch[1]) : 0;
   const wantedEnd = rangeMatch && rangeMatch[2] ? Number(rangeMatch[2]) : Infinity;
   const end = Math.min(wantedEnd, start + WINDOW - 1);
@@ -62,8 +64,8 @@ export default async function handler(request) {
   const headers = {
     Host: host,
     'User-Agent': 'Mozilla/5.0',
-    Range: `bytes=${start}-${end}`,
   };
+  if (hasRange) headers.Range = `bytes=${start}-${end}`;
   const ifRange = request.headers.get('if-range');
   if (ifRange) headers['If-Range'] = ifRange;
 
