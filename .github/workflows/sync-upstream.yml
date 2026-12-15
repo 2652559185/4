@@ -83,6 +83,12 @@ jobs:
             git commit -m "keep local workflows (do not sync upstream .github/workflows)"
           fi
 
+          # ====== 音频反代校验：文件、ESM 语法、vercel rewrite 缺一不可，失败则不推送 ======
+          test -f api/kg-audio.js
+          cp api/kg-audio.js /tmp/kg-audio.check.mjs
+          node --check /tmp/kg-audio.check.mjs
+          node -e "const v=require('./vercel.json'); if(!(v.rewrites||[]).some(r=>String(r.source).includes('kg-audio'))){console.error('kg-audio rewrite missing');process.exit(1)}"
+
           # 关键改动 2: 直接 push 到 origin 即可。
           # checkout 步骤已经为 origin 配置好了基于 GITHUB_TOKEN 的认证信息
           git push origin main
