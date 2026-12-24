@@ -69,7 +69,7 @@ export const useFoliaRemoteBridge = (handlers: FoliaRemoteBridgeHandlers): void 
         };
         const cleanupApi = installFoliaRemote(api);
 
-        let lastId = 0;
+        let lastId = -1;
         let stopped = false;
         let timer = 0;
         const poll = async (): Promise<void> => {
@@ -85,7 +85,7 @@ export const useFoliaRemoteBridge = (handlers: FoliaRemoteBridgeHandlers): void 
                         command?: { id?: number; action?: string; query?: string } | null;
                     };
                     const latestId = typeof data.latestId === 'number' ? data.latestId : lastId;
-                    if (lastId === 0 || latestId < lastId) {
+                    if (lastId < 0 || latestId < lastId) {
                         // First poll or listener restart: sync id without replaying old commands.
                         lastId = latestId;
                     } else if (data.command && typeof data.command.id === 'number' && data.command.id > lastId) {

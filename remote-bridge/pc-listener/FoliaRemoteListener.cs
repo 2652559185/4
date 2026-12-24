@@ -63,9 +63,9 @@ namespace FoliaRemoteListener
             {
                 latestId = _nextId;
                 command = null;
-                // since == 0 is the page's first poll: report the current id without replaying old commands.
+                // since < 0 is the page's first poll: report the current id without replaying old commands.
                 // since > latestId means the listener restarted; let the page resync without replaying.
-                if (since <= 0 || since > latestId) return;
+                if (since < 0 || since > latestId) return;
                 foreach (Command item in _items)
                 {
                     if (item.Id > since)
@@ -195,6 +195,8 @@ namespace FoliaRemoteListener
                         long latestId;
                         Command command;
                         CommandQueue.GetNext(since, out latestId, out command);
+                        if (since == -1) Log("browser page connected");
+                        if (command != null) Log("browser fetched #" + command.Id + ": " + command.Action);
                         string commandJson = "null";
                         if (command != null)
                         {
