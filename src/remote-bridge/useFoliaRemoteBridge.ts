@@ -1,6 +1,7 @@
 // remote-bridge/useFoliaRemoteBridge.ts
 // Connects the LAN remote API to Folia's existing search / playback actions.
-// The page polls the PC listener on localhost, so no extra Chrome window or extension is needed.
+// Primary path: the PC listener pushes commands over a localhost WebSocket.
+// Fallback path: the page polls the same listener over HTTP while the socket is down.
 
 import { useEffect, useRef } from 'react';
 import { omni } from '../services/onlineMusic/omni';
@@ -16,8 +17,19 @@ export type FoliaRemoteBridgeHandlers = {
     prev: () => void;
 };
 
-const BRIDGE_ENDPOINT = 'http://127.0.0.1:8765/browser/next';
-const POLL_INTERVAL_MS = 400;
+const WS_ENDPOINT = 'ws://127.0.0.1:8765/ws';
+const HTTP_ENDPOINT = 'http://127.0.0.1:8765/browser/next';
+const POLL_INTERVAL_MS = 800;
+const RECONNECT_DELAY_MS = 1500;
+
+type IncomingMessage = {
+    type?: string;
+    latestId?: number;
+    id?: number;
+    action?: string;
+    query?: string;
+    command?: { id?: number; action?: string; query?: string } | null;
+};
 
 export const useFoliaRemoteBridge = (handlers: FoliaRemoteBridgeHandlers): void => {
     const latest = useRef(handlers);
@@ -71,38 +83,110 @@ export const useFoliaRemoteBridge = (handlers: FoliaRemoteBridgeHandlers): void 
 
         let lastId = -1;
         let stopped = false;
-        let timer = 0;
-        const poll = async (): Promise<void> => {
-            if (stopped) return;
+        let socket: WebSocket | null = null;
+        let socketOpen = false;
+        let reconnectTimer = 0;
+        let pollTimer = 0;
+
+        const handleMessage = async (data: IncomingMessage): Promise<void> => {
+            if (!data || typeof data !== 'object') return;
+            if (typeof data.latestId === 'number' && (lastId < 0 || data.latestId < lastId)) {
+                // First sync or listener restart: align id without replaying old commands.
+                lastId = data.latestId;
+                return;
+            }
+            const command = data.command || data;
+            if (command && typeof command.id === 'number' && command.id > lastId) {
+                lastId = command.id;
+                await runCommand(command.action || '', command.query);
+            }
+        };
+
+        const pollOnce = async (): Promise<void> => {
             try {
-                const response = await fetch(`${BRIDGE_ENDPOINT}?since=${lastId}`, {
+                const response = await fetch(`${HTTP_ENDPOINT}?since=${lastId}`, {
                     cache: 'no-store',
                     mode: 'cors',
                 });
                 if (response.ok) {
-                    const data = await response.json() as {
-                        latestId?: number;
-                        command?: { id?: number; action?: string; query?: string } | null;
-                    };
-                    const latestId = typeof data.latestId === 'number' ? data.latestId : lastId;
-                    if (lastId < 0 || latestId < lastId) {
-                        // First poll or listener restart: sync id without replaying old commands.
-                        lastId = latestId;
-                    } else if (data.command && typeof data.command.id === 'number' && data.command.id > lastId) {
-                        lastId = data.command.id;
-                        await runCommand(data.command.action || '', data.command.query);
-                    }
+                    const data = await response.json() as IncomingMessage;
+                    await handleMessage(data);
                 }
             } catch {
-                // PC listener not running or local network permission not granted yet; retry silently.
+                // Listener not running or local network permission not granted yet.
             }
-            if (!stopped) timer = window.setTimeout(() => { void poll(); }, POLL_INTERVAL_MS);
         };
-        void poll();
+
+        const startPolling = (): void => {
+            if (pollTimer || stopped) return;
+            const loop = async (): Promise<void> => {
+                if (stopped) return;
+                if (socketOpen) {
+                    pollTimer = 0;
+                    return;
+                }
+                await pollOnce();
+                if (!stopped && !socketOpen) {
+                    pollTimer = window.setTimeout(() => { void loop(); }, POLL_INTERVAL_MS);
+                } else {
+                    pollTimer = 0;
+                }
+            };
+            void loop();
+        };
+
+        const connect = (): void => {
+            if (stopped) return;
+            try {
+                const ws = new WebSocket(WS_ENDPOINT);
+                socket = ws;
+                ws.onopen = () => {
+                    if (socket !== ws) return;
+                    socketOpen = true;
+                    if (pollTimer) {
+                        window.clearTimeout(pollTimer);
+                        pollTimer = 0;
+                    }
+                    // Pick up a command that arrived between the last poll and this connection.
+                    void pollOnce();
+                };
+                ws.onmessage = (event) => {
+                    if (socket !== ws) return;
+                    try {
+                        const parsed = JSON.parse(String(event.data)) as IncomingMessage;
+                        void handleMessage(parsed);
+                    } catch {
+                        // Ignore malformed message.
+                    }
+                };
+                ws.onclose = () => {
+                    if (socket !== ws) return;
+                    socketOpen = false;
+                    socket = null;
+                    if (stopped) return;
+                    startPolling();
+                    reconnectTimer = window.setTimeout(connect, RECONNECT_DELAY_MS);
+                };
+                ws.onerror = () => {
+                    try { ws.close(); } catch { /* ignore */ }
+                };
+            } catch {
+                startPolling();
+                reconnectTimer = window.setTimeout(connect, RECONNECT_DELAY_MS);
+            }
+        };
+
+        connect();
+        startPolling();
 
         return () => {
             stopped = true;
-            window.clearTimeout(timer);
+            window.clearTimeout(reconnectTimer);
+            window.clearTimeout(pollTimer);
+            if (socket) {
+                try { socket.close(); } catch { /* ignore */ }
+                socket = null;
+            }
             cleanupApi();
         };
     }, []);

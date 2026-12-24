@@ -42,7 +42,7 @@ namespace FoliaRemoteListener
         static readonly List<Command> _items = new List<Command>();
         static long _nextId = 0;
 
-        public static long Add(string action, string query)
+        public static Command Add(string action, string query)
         {
             lock (_lock)
             {
@@ -53,8 +53,13 @@ namespace FoliaRemoteListener
                 command.Query = query;
                 _items.Add(command);
                 while (_items.Count > 32) _items.RemoveAt(0);
-                return command.Id;
+                return command;
             }
+        }
+
+        public static long LatestId
+        {
+            get { lock (_lock) { return _nextId; } }
         }
 
         public static void GetNext(long since, out long latestId, out Command command)
@@ -75,6 +80,194 @@ namespace FoliaRemoteListener
                     }
                 }
             }
+        }
+    }
+
+    static class WebSocketHub
+    {
+        class Connection
+        {
+            readonly NetworkStream _stream;
+            readonly object _sendLock = new object();
+
+            public Connection(NetworkStream stream)
+            {
+                _stream = stream;
+            }
+
+            public bool SendText(string text)
+            {
+                return SendFrame(0x81, Encoding.UTF8.GetBytes(text));
+            }
+
+            public bool SendFrame(byte firstByte, byte[] payload)
+            {
+                lock (_sendLock)
+                {
+                    try
+                    {
+                        MemoryStream ms = new MemoryStream();
+                        ms.WriteByte(firstByte);
+                        int length = payload.Length;
+                        if (length <= 125)
+                        {
+                            ms.WriteByte((byte)length);
+                        }
+                        else if (length <= 65535)
+                        {
+                            ms.WriteByte(126);
+                            ms.WriteByte((byte)(length >> 8));
+                            ms.WriteByte((byte)(length & 0xff));
+                        }
+                        else
+                        {
+                            ms.WriteByte(127);
+                            for (int i = 7; i >= 0; i--) ms.WriteByte((byte)(((long)length >> (8 * i)) & 0xff));
+                        }
+                        ms.Write(payload, 0, payload.Length);
+                        byte[] data = ms.ToArray();
+                        _stream.Write(data, 0, data.Length);
+                        _stream.Flush();
+                        return true;
+                    }
+                    catch
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        static readonly object _lock = new object();
+        static readonly List<Connection> _clients = new List<Connection>();
+
+        public static void Accept(TcpClient client, NetworkStream stream, string key)
+        {
+            string accept;
+            using (SHA1 sha = SHA1.Create())
+            {
+                byte[] hash = sha.ComputeHash(Encoding.ASCII.GetBytes(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"));
+                accept = Convert.ToBase64String(hash);
+            }
+            string handshake = "HTTP/1.1 101 Switching Protocols\r\n"
+                + "Upgrade: websocket\r\n"
+                + "Connection: Upgrade\r\n"
+                + "Sec-WebSocket-Accept: " + accept + "\r\n\r\n";
+            byte[] handshakeBytes = Encoding.ASCII.GetBytes(handshake);
+            stream.Write(handshakeBytes, 0, handshakeBytes.Length);
+            stream.Flush();
+
+            Connection connection = new Connection(stream);
+            lock (_lock)
+            {
+                _clients.Add(connection);
+                connection.SendText("{\"type\":\"sync\",\"latestId\":" + CommandQueue.LatestId + "}");
+            }
+            Program.Log("browser websocket connected");
+
+            try
+            {
+                while (true)
+                {
+                    byte opcode;
+                    byte[] payload;
+                    if (!ReadFrame(stream, out opcode, out payload)) break;
+                    if (opcode == 0x8)
+                    {
+                        connection.SendFrame(0x88, new byte[0]);
+                        break;
+                    }
+                    if (opcode == 0x9)
+                    {
+                        connection.SendFrame(0x8A, payload);
+                    }
+                }
+            }
+            catch
+            {
+            }
+            finally
+            {
+                lock (_lock) { _clients.Remove(connection); }
+                Program.Log("browser websocket closed");
+            }
+        }
+
+        public static void Broadcast(Command command)
+        {
+            string json = "{\"type\":\"command\",\"id\":" + command.Id
+                + ",\"action\":\"" + Escape(command.Action) + "\""
+                + ",\"query\":" + (command.Query == null ? "null" : "\"" + Escape(command.Query) + "\"")
+                + "}";
+            lock (_lock)
+            {
+                List<Connection> dead = new List<Connection>();
+                foreach (Connection client in _clients)
+                {
+                    if (!client.SendText(json)) dead.Add(client);
+                }
+                foreach (Connection client in dead) _clients.Remove(client);
+            }
+        }
+
+        static string Escape(string text)
+        {
+            if (text == null) return "";
+            return text.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", " ").Replace("\n", " ");
+        }
+
+        static bool ReadFrame(NetworkStream stream, out byte opcode, out byte[] payload)
+        {
+            opcode = 0;
+            payload = null;
+            int b1 = stream.ReadByte();
+            if (b1 < 0) return false;
+            int b2 = stream.ReadByte();
+            if (b2 < 0) return false;
+            opcode = (byte)(b1 & 0x0f);
+            bool masked = (b2 & 0x80) != 0;
+            long length = b2 & 0x7f;
+            if (length == 126)
+            {
+                byte[] ext = ReadBytes(stream, 2);
+                if (ext == null) return false;
+                length = ((long)ext[0] << 8) | ext[1];
+            }
+            else if (length == 127)
+            {
+                byte[] ext = ReadBytes(stream, 8);
+                if (ext == null) return false;
+                length = 0;
+                for (int i = 0; i < 8; i++) length = (length << 8) | ext[i];
+            }
+            if (length < 0 || length > 1048576) return false;
+            byte[] mask = null;
+            if (masked)
+            {
+                mask = ReadBytes(stream, 4);
+                if (mask == null) return false;
+            }
+            byte[] data = ReadBytes(stream, (int)length);
+            if (data == null) return false;
+            if (masked)
+            {
+                for (int i = 0; i < data.Length; i++) data[i] = (byte)(data[i] ^ mask[i % 4]);
+            }
+            payload = data;
+            return true;
+        }
+
+        static byte[] ReadBytes(NetworkStream stream, int count)
+        {
+            byte[] data = new byte[count];
+            int offset = 0;
+            while (offset < count)
+            {
+                int read = stream.Read(data, offset, count - offset);
+                if (read <= 0) return null;
+                offset += read;
+            }
+            return data;
         }
     }
 
@@ -178,6 +371,17 @@ namespace FoliaRemoteListener
                         return;
                     }
 
+                    if (request.Method == "GET" && request.Path == "/ws" && request.Headers.ContainsKey("sec-websocket-key"))
+                    {
+                        if (remoteIp != "127.0.0.1" && remoteIp != "::1")
+                        {
+                            WriteResponse(stream, 403, "Forbidden", "{\"ok\":false,\"error\":\"loopback_only\"}");
+                            return;
+                        }
+                        WebSocketHub.Accept(client, stream, request.Headers["sec-websocket-key"]);
+                        return;
+                    }
+
                     if (request.Method == "OPTIONS" && request.Path == "/browser/next")
                     {
                         WriteCorsResponse(stream, 204, "No Content", "");
@@ -234,9 +438,10 @@ namespace FoliaRemoteListener
                     }
 
                     Log("command from " + remoteIp + ": " + action + (query != null ? " q=" + query : ""));
-                    long commandId = CommandQueue.Add(action, query);
-                    Log("queued #" + commandId + ": " + action);
-                    WriteResponse(stream, 200, "OK", "{\"ok\":true,\"id\":" + commandId + "}");
+                    Command queued = CommandQueue.Add(action, query);
+                    Log("queued #" + queued.Id + ": " + action);
+                    WebSocketHub.Broadcast(queued);
+                    WriteResponse(stream, 200, "OK", "{\"ok\":true,\"id\":" + queued.Id + "}");
                 }
             }
             catch (Exception ex)
