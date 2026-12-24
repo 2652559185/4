@@ -95,6 +95,9 @@ import { syncAccountData } from './components/login/syncAccountData';
 import { resolveActiveProviderSummary } from './library/core/account/accountRules';
 import { useAppPreferences } from './hooks/useAppPreferences';
 import { useElectronPlaybackBridge } from './components/app/playback/bridges/useElectronPlaybackBridge';
+// [REMOTE-BRIDGE-BEGIN]
+import { useFoliaRemoteBridge } from './remote-bridge/useFoliaRemoteBridge';
+// [REMOTE-BRIDGE-END]
 import { useHifiPlaybackBridge } from './components/hifi/useHifiPlaybackBridge';
 import { useExternalPlaybackBridge } from './components/app/playback/bridges/useExternalPlaybackBridge';
 import { useExternalAutomixGate } from './components/app/playback/externalPlaybackGate';
@@ -1385,6 +1388,15 @@ export default function App() {
         startExternalSong: () => startExternalSong(playSong),
     });
     useHifiPlaybackBridge({ handleNextTrack, playSong, shouldAutoPlayRef: shouldAutoPlay, isLyricsLoading, effectiveLoopMode, isFmMode });
+    // [REMOTE-BRIDGE-BEGIN]
+    useFoliaRemoteBridge({
+        playTrack: handleSearchResultPlay,
+        pause: pausePlayback,
+        resume: resumePlayback,
+        next: handleNextTrack,
+        prev: handlePrevTrack,
+    });
+    // [REMOTE-BRIDGE-END]
     useExternalPlaybackBridge({ handleNextTrack });
     useNavidromeScrobbleReporter({
         audioRef,
