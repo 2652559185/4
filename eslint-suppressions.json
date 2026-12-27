@@ -413,7 +413,7 @@
       "count": 1
     },
     "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 2
+      "count": 1
     }
   },
   "dev/probes/bravais-perf/perfConfig.ts": {
@@ -1385,9 +1385,6 @@
     "@typescript-eslint/no-explicit-any": {
       "count": 2
     },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
-    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
     },
@@ -1511,7 +1508,7 @@
       "count": 8
     },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 3
+      "count": 1
     },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 12
@@ -1585,7 +1582,7 @@
       "count": 19
     },
     "@typescript-eslint/no-unnecessary-condition": {
-      "count": 6
+      "count": 2
     },
     "@typescript-eslint/no-unnecessary-template-expression": {
       "count": 1
@@ -1594,13 +1591,13 @@
       "count": 1
     },
     "@typescript-eslint/no-unsafe-assignment": {
-      "count": 55
+      "count": 53
     },
     "@typescript-eslint/no-unsafe-call": {
-      "count": 3
+      "count": 2
     },
     "@typescript-eslint/no-unsafe-member-access": {
-      "count": 79
+      "count": 78
     },
     "@typescript-eslint/only-throw-error": {
       "count": 2
@@ -1618,9 +1615,6 @@
   "sources/qq/core/qqRecommendations.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 8
-    },
-    "@typescript-eslint/no-unnecessary-condition": {
-      "count": 1
     },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 5
@@ -1954,7 +1948,7 @@
       "count": 2
     },
     "@typescript-eslint/no-misused-promises": {
-      "count": 25
+      "count": 23
     },
     "@typescript-eslint/no-unnecessary-condition": {
       "count": 7
@@ -10716,7 +10710,7 @@
   },
   "src/utils/lyrics/foliaLyricDocument.ts": {
     "@typescript-eslint/no-unnecessary-type-assertion": {
-      "count": 3
+      "count": 2
     }
   },
   "src/utils/lyrics/formatDetection.ts": {
@@ -11010,10 +11004,10 @@
       "count": 1
     },
     "@typescript-eslint/no-unsafe-assignment": {
-      "count": 37
+      "count": 36
     },
     "@typescript-eslint/no-unsafe-member-access": {
-      "count": 52
+      "count": 49
     }
   },
   "src/utils/playbackNeighbors.ts": {
@@ -11268,11 +11262,6 @@
   "test/component/libraryBehavior.spec.ts": {
     "@stylistic/indent": {
       "count": 660
-    }
-  },
-  "test/component/monetPortraitImage.spec.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "test/component/nowPlayingToastTransitionBorder.spec.ts": {

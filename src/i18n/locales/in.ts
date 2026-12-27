@@ -1447,6 +1447,8 @@ export default {
       "smart-beat-on": { "title": "Mode ketukan pintar: Aktif", "description": "Aktifkan efek ketukan (Sonnet dan Diorama mengikuti ketukan, Pendolo mengikuti drum), lagu yang belum dianalisis dianalisis saat itu" },
       "visualizer-tempera": { "title": "Visualizer: Tempera", "description": "Alihkan ke PV lirik blok warna Tempera" },
       "visualizer-lumiere": { "title": "Visualizer: Lumiere", "description": "Alihkan ke PV lirik cahaya panggung Lumiere" },
+      "visualizer-miro": { "title": "Miro", "description": "Beralih ke Miro untuk lirik tulisan tangan di atas garis mengalir" },
+      "visualizer-nebbia-direct-write": { "title": "Nebbia · Tulisan langsung", "description": "Tulis lirik dengan jelas di atas kaca buram tanpa bekas usapan atau tetesan air. Matikan untuk memulihkan kaca dan transisi." },
       "visualizer-nebbia": { "title": "Visualizer: Nebbia", "description": "Alihkan ke Nebbia, lirik ditulis di jendela bus yang berembun" },
       "visualizer-metaphor": { "title": "Visualizer: Metaphor", "description": "Alihkan ke Metaphor, lirik dari tinta yang melebur, halftone, dan butiran, dengan potongan kamera yang tajam" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Alihkan ke PV lirik kembang api Hanabi" },
@@ -1582,6 +1584,7 @@ export default {
     "visualizerSonnet": "Sonnet",
     "visualizerTempera": "Tempera",
     "visualizerLumiere": "Lumiere",
+    "visualizerMiro": "Miro",
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerHanabi": "Hanabi",
@@ -1771,6 +1774,49 @@ export default {
     "extraRomanization": "Romanisasi",
     "nothingSelected": "Pilih minimal satu sumber dan satu format"
   },
+  "fia": {
+    "external": "Edit berkas FIA eksternal",
+    "fileHint": "Letakkan atau pilih berkas .fia dan simpan salinan tanpa mengubah lagu saat ini.",
+    "pick": "Pilih berkas .fia",
+    "temporary": "Terapkan hanya untuk pemutaran ini",
+    "edit": "Edit seluruh baris",
+    "wordText": "Teks kata",
+    "addTranslation": "Tambahkan terjemahan",
+    "loop": "Ulangi baris ini",
+    "zoom": "Zoom linimasa",
+    "guide": "Seret angka untuk mencari, garis skala untuk menggeser, tepi untuk mengatur waktu",
+    "follow": "Ikuti pemutaran",
+    "head": "Posisi putar",
+    "timeline": "Linimasa",
+    "from": "Mulai",
+    "to": "Akhir",
+    "done": "Selesai",
+    "audio": "Muat audio pratinjau",
+    "title": "Editor lirik FIA",
+    "hint": "Pratinjau, atur waktu tiap kata dan edit lirik",
+    "failed": "Tidak dapat membuka editor lirik",
+    "drag": "Seret tepi untuk mengatur waktu, bagian tengah untuk memindah, klik skala untuk mendengar",
+    "out": "Perkecil",
+    "in": "Perbesar",
+    "keep": "Lanjut mengedit",
+    "discard": "Buang perubahan",
+    "download": "Unduh .fia",
+    "apply": "Terapkan",
+    "applyFailed": "Lirik tidak dapat diterapkan. Draf Anda masih ada. Coba lagi atau unduh berkas .fia.",
+    "applyHint": "Mengganti lirik yang diimpor untuk lagu ini.",
+    "switched": "Lagu berubah. Draf masih bisa diunduh.",
+    "pause": "Jeda",
+    "play": "Putar",
+    "listen": "Dengarkan dari sebelum pilihan",
+    "locate": "Cari baris saat ini",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "line": "Seluruh baris",
+    "start": "Mulai (md)",
+    "end": "Akhir (md)",
+    "text": "Lirik (mengedit akan menghitung ulang waktu kata di baris ini)",
+    "translation": "Terjemahan"
+  },
   "lyricFile": {
     "button": "Impor / ekspor lirik",
     "title": "Berkas lirik",
@@ -1902,6 +1948,7 @@ export default {
       "needsFoliaNote": "Mod ini butuh Folia {{range}}. Perbarui Folia dulu.",
       "rangeOverriddenDetail": "Mod ini menyatakan hanya mendukung Folia {{range}}; Anda tetap mengizinkannya dimuat. Bisa dihentikan di Tindakan lain.",
       "tabReadme": "Keterangan",
+    "tabPreview": "Pratinjau",
       "tabSettings": "Pengaturan",
       "tabPermissions": "Izin",
       "tabRuntime": "Status",
@@ -2662,6 +2709,18 @@ export default {
     "openCommandPaletteQueue": "Buka antrean di palette perintah",
     "browserFullscreen": "Layar penuh",
     "madeBy": "Proyek:",
+    "contributors": "Kontributor",
+    "contributorFind": "Temukan kontributor ini",
+    "contributorDone": "Semuanya menyala! Terima kasih kepada setiap kontributor.",
+    "contributorReplay": "Main lagi",
+    "contributorProfile": "Buka profil {{name}}",
+    "contributorList": "Daftar kontributor",
+    "contributorSearch": "Cari nama atau akun GitHub",
+    "contributorLocate": "Temukan avatar {{name}} di dinding",
+    "contributorLocateHint": "Ketuk dua kali untuk petunjuk",
+    "contributorHint": "Geser untuk mencari. Ketuk dua kali pada ubin untuk melihat profil.",
+    "contributorMiss": "Coba cari lagi",
+    "contributorProgress": "{{found}} / {{total}} menyala",
     "joinCommunity": "Gabung komunitas",
     "communityDiscord": "Server Discord",
     "communityDiscordHint": "Buka tautan undangan",
@@ -3968,6 +4027,9 @@ export default {
     "nebbiaLayoutsHint": "Setiap baris memakai komposisi aktif yang paling pas; baris yang terlalu panjang tetap ditata tiga baris.",
     "nebbiaJitter": "Kemiringan tulisan",
     "nebbiaWarp": "Distorsi tulisan",
+    "nebbiaDirectWrite": "Tulisan langsung",
+    "nebbiaDirectWriteHint": "Tulis lirik dengan jelas di atas kaca buram tanpa bekas usapan atau tetesan air. Matikan untuk memulihkan kaca dan transisi.",
+    "nebbiaDirectFade": "Memudar",
     "nebbiaCredits": "Tulis judul di akhir",
     "nebbiaCreditsHint": "Setelah baris terakhir, judul lagu ditulis di tengah kaca dengan nama artis di bawahnya, dan tetap ada sampai lagu selesai.",
     "nebbiaLayout_ribbon": "Pita",
@@ -4109,6 +4171,15 @@ export default {
     "lumiereHideTrailsHint": "Menyembunyikan semua garis lintasan lirik, termasuk tata letak silang dan perubahan orientasi. Lirik tetap terbang mengikuti lintasan yang sama dan transisi mulus tetap berjalan.",
     "lumiereSeamlessTransitions": "Transisi mulus",
     "lumiereSeamlessTransitionsHint": "Transisi mulus menyerahkan pergantian paragraf di dalam cahaya yang sama, seperti pergantian bidikan dalam satu paragraf: sorotan beralih sudut, seni garis digambar ulang, dan lirik berpindah ke tempat baru, tanpa layar gelap, kilatan, atau pudar silang. Lacak setiap gerakan membuat lirik bergerak pada setiap pergantian baris; Sembunyikan garis lintasan mengatur visibilitas jejaknya.",
+    "miroSnowNight": "Nebbia · Jalan bersalju",
+    "miroSnowNightHint": "Ganti kertas dengan pemandangan salju ringan. Latar transparan akan dimatikan. Pemutar transparan tetap menampilkan desktop.",
+    "miroSwapTranslation": "Tukar lirik dan terjemahan",
+    "miroSwapTranslationHint": "Tulis terjemahan goresan demi goresan dengan lirik asli di bawahnya. Baris tanpa terjemahan tetap memakai lirik asli.",
+    "miroTransparent": "Latar transparan",
+    "miroTransparentHint": "Sembunyikan kertas dan gelombang untuk menampilkan latar pilihan atau desktop saat pemutar transparan.",
+    "miroKeywordColors": "Warna kata kunci",
+    "miroThemeColorMix": "Porsi warna tema",
+    "miroThemeColorMixHint": "0% memakai warna asli Miro. Pada 100%, kertas, gelombang, lirik dan subtitel mengikuti tema.",
     "lumiereThemeColorMix": "Porsi warna tema",
     "lumiereThemeColorMixHint": "Nilai 0 mempertahankan cahaya emas sampanye Lumiere; nilai lebih tinggi memberi warna aksen tema pada sorotan, asap, dan seni garis, warna utama pada lirik yang menyala, serta warna sekunder pada lirik yang belum dinyanyikan.",
     "lumiereKeywordColors": "Warna kata kunci",
@@ -4481,6 +4552,13 @@ export default {
     "cacheClearing": "Menghapus...",
     "aiServiceProviders": "Penyedia dan kunci",
     "aiServiceDesc": "Berlaku untuk semua fitur AI: pembuatan tema AI dan apa pun yang memakai AI nanti.",
+    "settingsHeadingAiThemeDecorations": "Dekorasi lirik",
+    "aiThemeDecorations": "Warna kata kunci dan ikon lirik",
+    "aiThemeDecorationsDesc": "Mengaktifkan atau menonaktifkan pewarnaan kata kunci dan ikon tema. Isi tema yang tersimpan tidak berubah.",
+    "aiThemeWordColors": "Warna kata kunci",
+    "aiThemeWordColorsDesc": "Warnai lirik berdasarkan kata kunci.",
+    "aiThemeLyricsIcons": "Ikon lirik",
+    "aiThemeLyricsIconsDesc": "Tampilkan ikon tema di samping lirik.",
     "aiProvider": "Penyedia AI",
     "useSystemProxyAI": "Gunakan Proxy Sistem untuk AI",
     "useSystemProxyAIDesc": "Rutekan permintaan AI secara ketat melalui proxy sistem.",
@@ -4976,6 +5054,60 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Playlist Pribadi QQ Music",
         "description": "Setelah masuk, playlist pribadi buatan Anda kini dapat memuat lagu dengan paging sungguhan. Backend yang di-host sendiri harus memakai qq-music-api 3.1.2 atau lebih baru; backend lama beralih otomatis, dan playlist yang tidak dapat dibaca kini menjelaskan bahwa playlist itu tidak publik, alih-alih tampil kosong tanpa keterangan."
+      }
+    },
+    "v0_8_6": {
+      "intro": "Selamat datang di 0.8.6, Neve Update SP1. Saksikan Miro menulis terjemahan lirik goresan demi goresan di jalan bersalju pada malam hari.",
+      "miroSnow": {
+        "title": "Miro · Jalan bersalju",
+        "description": "Tampilkan lampu jalan dan salju dari Nebbia di Miro, atau aktifkan latar transparan untuk memakai latar pilihanmu."
+      },
+      "miroTranslation": {
+        "title": "Miro · Terjemahan tulisan tangan",
+        "description": "Tukar lirik dan terjemahan agar terjemahan ditulis di baris utama dan lirik asli tampil di bawahnya. Baris tanpa terjemahan tetap menampilkan lirik asli."
+      },
+      "miroColors": {
+        "title": "Miro · Warna kertas",
+        "description": "Warnai kata kunci dan atur porsi warna tema pada kertas, riak, dan teks. Riak kini bergerak lebih lembut mengikuti musik."
+      },
+      "nebbiaGlass": {
+        "title": "Nebbia · Kaca buram",
+        "description": "Tulisan tangan langsung mempertahankan latar buram tanpa bekas usapan dan tetesan air. Sesuaikan ketebalan kabut untuk mengatur keburaman."
+      },
+      "modPreview": {
+        "title": "Pasar mod · Pratinjau",
+        "description": "Deskripsi mod kini mendukung gambar dan tabel. Buka tab pratinjau untuk memperbesar gambar jika tersedia."
+      }
+    },
+    "v0_8_5": {
+      "intro": "Selamat datang di 0.8.5, Neve Update. Nikmati lirik yang ditulis goresan demi goresan di malam bersalju dan atur waktu tiap kata di editor FIA bawaan.",
+      "fiaEditor": {
+        "title": "Editor lirik FIA",
+        "description": "Seret kata di linimasa untuk mengatur waktunya, ulangi satu baris, lalu edit lirik atau terjemahan. Terapkan perubahan pada lagu yang diputar atau buka berkas .fia dan simpan salinan hasil suntingan."
+      },
+      "miro": {
+        "title": "Miro · Lirik tulisan tangan",
+        "description": "Garis tipis mengalir di atas kertas bernuansa hangat pada siang hari dan latar biru pada malam hari. Lirik ditulis goresan demi goresan mengikuti vokal. Terjemahan dan romanisasi juga bisa ditampilkan."
+      },
+      "handwriting": {
+        "title": "Lirik tulisan tangan",
+        "description": "Aktifkan Goresan Tulisan Tangan di Luminous, Partita, Fume atau Mindscape agar aksara Han dan kana ditulis mengikuti vokal. Nebbia juga bisa mengikuti bentuk font pilihan Anda. Pembuatan goresan baru memerlukan WebGPU."
+      },
+      "snowRide": {
+        "title": "Nebbia · Tulisan langsung dan salju",
+        "description": "Ketuk ikon pena di kanan untuk mengaktifkan Tulisan langsung tanpa embun atau tetesan air. Matikan untuk memulihkan pengaturan semula. Aktifkan Perjalanan Salju di Jalanan bersalju. Setelah lagu dianalisis, lebatnya salju mengikuti vokal dan bus berguncang mengikuti bas drum."
+      },
+      "localCovers": {
+        "title": "Sampul musik lokal",
+        "description": "Lagu tanpa sampul bisa memakai sampul albumnya. Saat mencocokkan folder, Anda bisa mengganti sampul lokal dengan sampul daring. Folia memeriksa nama album yang tersedia secara default. Sampul asli bisa dipulihkan."
+      },
+      "remotePlayback": {
+        "title": "Spotify Connect",
+        "description": "Aktifkan Connect di mode pemutaran standar Spotify untuk melihat dan mengendalikan pemutaran Folia dari ponsel atau perangkat lain. Fitur ini nonaktif secara default dan tidak tersedia di mode Soloist."
+      },
+      "windowsMedia": {
+        "title": "Kontrol media Windows",
+        "description": "Izinkan Folia mendaftarkan kontrol media sendiri di Pengaturan → Desktop, lalu mulai ulang Folia. Anda bisa memilih ukuran sampul dan memakai tombol media bahkan saat menggunakan keluaran HiFi eksklusif."
       }
     },
     "v0_8_4": {

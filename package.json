@@ -8,7 +8,7 @@
     "email": "chthollyphile@users.noreply.github.com"
   },
   "private": true,
-  "version": "0.8.4",
+  "version": "0.8.6",
   "license": "AGPL-3.0",
   "type": "module",
   "main": "electron/main.cjs",
@@ -152,6 +152,10 @@
         "to": "models/strokes-LICENSE.md"
       },
       {
+        "from": "build/strokesModels.LICENSE.md",
+        "to": "AGENTS.md"
+      },
+      {
         "from": "build/icon.png",
         "to": "icon.png"
       },
@@ -286,7 +290,7 @@
     "busboy": "^1.6.0",
     "electron-store": "^11.0.2",
     "electron-updater": "^6.8.9",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "file-type": "^21.3.4",
     "googlevideo": "4.1.1",
     "koffi": "^3.3.1",
@@ -346,7 +350,7 @@
     "three": "^0.185.1",
     "twgl.js": "^7.0.0",
     "typescript": "~7.0.2",
-    "vite": "^8.3.1",
+    "vite": "^8.3.7",
     "vite-plugin-pwa": "^1.3.0",
     "vitest": "^4.1.11",
     "wait-on": "^9.1.0",

@@ -1447,6 +1447,8 @@ export default {
       "smart-beat-on": { "title": "Chế độ nhịp thông minh: Bật", "description": "Bật các hiệu ứng nhịp (Sonnet và Diorama theo nhịp, Pendolo theo tiếng trống), tự động phân tích bài chưa phân tích" },
       "visualizer-tempera": { "title": "Hiệu ứng thị giác: Tempera", "description": "Chuyển sang PV lời mảng màu Tempera" },
       "visualizer-lumiere": { "title": "Hiệu ứng thị giác: Lumiere", "description": "Chuyển sang PV lời ánh đèn sân khấu Lumiere" },
+      "visualizer-miro": { "title": "Miro", "description": "Chuyển sang Miro với lời bài hát viết tay trên các đường lượn sóng" },
+      "visualizer-nebbia-direct-write": { "title": "Nebbia · Viết trực tiếp", "description": "Viết lời bài hát rõ nét trên nền kính mờ, không có vệt lau hay giọt nước. Tắt để khôi phục kính và chuyển cảnh." },
       "visualizer-nebbia": { "title": "Hiệu ứng thị giác: Nebbia", "description": "Chuyển sang Nebbia, viết lời bài hát trên cửa kính xe buýt mờ hơi nước" },
       "visualizer-metaphor": { "title": "Hiệu ứng thị giác: Metaphor", "description": "Chuyển sang Metaphor, lời bài hát bằng mực tan chảy, halftone và hạt nhiễu, cắt cảnh dứt khoát giữa các máy quay" },
       "visualizer-hanabi": { "title": "Hiệu ứng thị giác: Hanabi", "description": "Chuyển sang PV lời pháo hoa Hanabi" },
@@ -1582,6 +1584,7 @@ export default {
     "visualizerSonnet": "Sonnet",
     "visualizerTempera": "Tempera",
     "visualizerLumiere": "Lumiere",
+    "visualizerMiro": "Miro",
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerHanabi": "Hanabi",
@@ -1771,6 +1774,49 @@ export default {
     "extraRomanization": "Phiên âm La-tinh",
     "nothingSelected": "Chọn ít nhất một nguồn và một định dạng"
   },
+  "fia": {
+    "external": "Sửa tệp FIA ngoài",
+    "fileHint": "Thả hoặc chọn tệp .fia rồi lưu bản sao mà không thay đổi bài hiện tại.",
+    "pick": "Chọn tệp .fia",
+    "temporary": "Chỉ áp dụng cho lần phát này",
+    "edit": "Sửa cả dòng",
+    "wordText": "Nội dung từ",
+    "addTranslation": "Thêm bản dịch",
+    "loop": "Lặp dòng hiện tại",
+    "zoom": "Thu phóng dòng thời gian",
+    "guide": "Kéo số để tua, vạch để cuộn, cạnh để chỉnh thời gian",
+    "follow": "Theo dõi phát",
+    "head": "Vị trí phát",
+    "timeline": "Dòng thời gian",
+    "from": "Bắt đầu",
+    "to": "Kết thúc",
+    "done": "Xong",
+    "audio": "Tải âm thanh nghe thử",
+    "title": "Trình sửa lời FIA",
+    "hint": "Nghe thử, chỉnh thời gian từng từ và sửa lời",
+    "failed": "Không thể mở trình sửa lời",
+    "drag": "Kéo cạnh để chỉnh, kéo giữa để di chuyển, nhấn thước để nghe",
+    "out": "Thu nhỏ",
+    "in": "Phóng to",
+    "keep": "Sửa tiếp",
+    "discard": "Bỏ thay đổi",
+    "download": "Tải .fia",
+    "apply": "Áp dụng",
+    "applyFailed": "Không thể áp dụng lời bài hát. Bản nháp vẫn còn, hãy thử lại hoặc tải tệp .fia.",
+    "applyHint": "Thay thế lời đã nhập cho bài này.",
+    "switched": "Đã đổi bài. Bạn vẫn có thể tải bản nháp.",
+    "pause": "Tạm dừng",
+    "play": "Phát",
+    "listen": "Nghe từ trước vùng chọn",
+    "locate": "Tìm dòng hiện tại",
+    "undo": "Hoàn tác",
+    "redo": "Làm lại",
+    "line": "Cả dòng",
+    "start": "Bắt đầu (ms)",
+    "end": "Kết thúc (ms)",
+    "text": "Lời (khi sửa sẽ tính lại thời gian từng từ trong dòng)",
+    "translation": "Bản dịch"
+  },
   "lyricFile": {
     "button": "Nhập / xuất lời bài hát",
     "title": "Tệp lời bài hát",
@@ -1902,6 +1948,7 @@ export default {
       "needsFoliaNote": "Mod này cần Folia {{range}}. Hãy cập nhật Folia trước.",
       "rangeOverriddenDetail": "Mod này chỉ ghi hỗ trợ Folia {{range}}; bạn đã cho phép tải. Có thể thôi trong Thao tác khác.",
       "tabReadme": "Giới thiệu",
+    "tabPreview": "Xem trước",
       "tabSettings": "Cài đặt",
       "tabPermissions": "Quyền",
       "tabRuntime": "Trạng thái",
@@ -2662,6 +2709,18 @@ export default {
     "openCommandPaletteQueue": "Mở hàng đợi trong bảng lệnh",
     "browserFullscreen": "Toàn màn hình",
     "madeBy": "Dự án:",
+    "contributors": "Những người đóng góp",
+    "contributorFind": "Tìm người đóng góp này",
+    "contributorDone": "Tất cả đã sáng lên! Cảm ơn từng người đã đóng góp.",
+    "contributorReplay": "Chơi lại",
+    "contributorProfile": "Mở trang cá nhân của {{name}}",
+    "contributorList": "Danh sách người đóng góp",
+    "contributorSearch": "Tìm theo tên hoặc tài khoản GitHub",
+    "contributorLocate": "Tìm ảnh của {{name}} trên bảng",
+    "contributorLocateHint": "Nhấn đúp để xem gợi ý",
+    "contributorHint": "Kéo để tìm ảnh. Nhấn đúp vào ô để xem hồ sơ.",
+    "contributorMiss": "Tìm tiếp nhé",
+    "contributorProgress": "Đã thắp sáng {{found}} / {{total}}",
     "joinCommunity": "Tham gia cộng đồng",
     "communityDiscord": "Máy chủ Discord",
     "communityDiscordHint": "Mở liên kết mời",
@@ -4024,6 +4083,9 @@ export default {
     "nebbiaLayoutsHint": "Mỗi câu chọn bố cục phù hợp nhất trong các bố cục đang bật; câu quá dài vẫn xếp ba dòng.",
     "nebbiaJitter": "Độ nghiêng nét tay",
     "nebbiaWarp": "Độ biến dạng nét tay",
+    "nebbiaDirectWrite": "Viết trực tiếp",
+    "nebbiaDirectWriteHint": "Viết lời bài hát rõ nét trên nền kính mờ, không có vệt lau hay giọt nước. Tắt để khôi phục kính và chuyển cảnh.",
+    "nebbiaDirectFade": "Mờ dần",
     "nebbiaCredits": "Viết tên bài ở cuối",
     "nebbiaCreditsHint": "Sau câu cuối, tên bài hát được viết giữa kính, tên nghệ sĩ bên dưới, và giữ đến hết bài.",
     "nebbiaLayout_ribbon": "Dải ngang",
@@ -4109,6 +4171,15 @@ export default {
     "lumiereHideTrailsHint": "Ẩn toàn bộ đường quỹ đạo của lời bài hát, bao gồm bố cục đan xen và đổi hướng. Lời vẫn bay theo lộ trình cũ và hiệu ứng chuyển tiếp liền mạch vẫn hoạt động bình thường.",
     "lumiereSeamlessTransitions": "Chuyển tiếp liền mạch",
     "lumiereSeamlessTransitionsHint": "Chuyển tiếp liền mạch: đổi đoạn ngay trong cùng luồng sáng như đổi góc quay trong một đoạn (luồng sáng quét góc mới, vẽ lại nét, lời bay đến vị trí mới) thay vì tắt sáng, lóe sáng hay hòa tan. \"Theo dấu mọi chuyển dòng\" giúp lời bay ở mỗi lần đổi dòng; \"Ẩn đường quỹ đạo\" quyết định việc hiển thị vệt đường đi.",
+    "miroSnowNight": "Nebbia · Phố đêm tuyết",
+    "miroSnowNightHint": "Thay nền giấy bằng cảnh tuyết nhẹ và tắt nền trong suốt. Trình phát trong suốt vẫn hiện màn hình nền.",
+    "miroSwapTranslation": "Đổi chỗ lời gốc và bản dịch",
+    "miroSwapTranslationHint": "Viết bản dịch từng nét, đặt lời gốc bên dưới. Dòng không có bản dịch vẫn dùng lời gốc.",
+    "miroTransparent": "Nền trong suốt",
+    "miroTransparentHint": "Ẩn giấy và sóng để hiện nền đã chọn hoặc màn hình nền khi trình phát trong suốt.",
+    "miroKeywordColors": "Màu từ khóa",
+    "miroThemeColorMix": "Tỷ lệ màu chủ đề",
+    "miroThemeColorMixHint": "0% giữ màu gốc của Miro. Ở 100%, giấy, sóng, lời bài hát và phụ đề theo màu chủ đề.",
     "lumiereThemeColorMix": "Tỷ lệ màu chủ đề",
     "lumiereThemeColorMixHint": "Tỷ lệ màu chủ đề: 0 giữ ánh sáng vàng sâm-panh đặc trưng của Lumiere; giá trị cao hơn sẽ nhuộm luồng sáng, sương và nét vẽ theo màu nhấn chủ đề, lời đang hát theo màu chính và lời chưa hát theo màu phụ.",
     "lumiereKeywordColors": "Màu từ khóa",
@@ -4481,6 +4552,13 @@ export default {
     "cacheClearing": "Đang dọn dẹp...",
     "aiServiceProviders": "Nhà cung cấp và khóa",
     "aiServiceDesc": "Áp dụng cho mọi tính năng AI: tạo chủ đề AI và mọi chỗ dùng AI về sau.",
+    "settingsHeadingAiThemeDecorations": "Trang trí lời bài hát",
+    "aiThemeDecorations": "Màu từ khóa và biểu tượng lời bài hát",
+    "aiThemeDecorationsDesc": "Bật/tắt màu từ khóa và biểu tượng chủ đề. Nội dung chủ đề đã lưu không thay đổi.",
+    "aiThemeWordColors": "Màu từ khóa",
+    "aiThemeWordColorsDesc": "Tô màu lời bài hát theo từ khóa.",
+    "aiThemeLyricsIcons": "Biểu tượng lời bài hát",
+    "aiThemeLyricsIconsDesc": "Hiển thị biểu tượng chủ đề bên cạnh lời bài hát.",
     "aiProvider": "Nhà cung cấp AI",
     "useSystemProxyAI": "Dùng proxy hệ thống cho AI",
     "useSystemProxyAIDesc": "Chỉ định tuyến các yêu cầu AI qua proxy hệ thống.",
@@ -4976,6 +5054,60 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Danh sách phát QQ Music riêng tư",
         "description": "Sau khi đăng nhập, danh sách phát riêng tư của bạn nay có thể tải bài hát với phân trang thực tế. Máy chủ tự lưu trữ cần chạy qq-music-api 3.1.2 trở lên; phiên bản cũ hơn sẽ tự động quay về cơ chế dự phòng, và danh sách phát không đọc được sẽ báo rõ là danh sách không công khai thay vì hiển thị trống."
+      }
+    },
+    "v0_8_6": {
+      "intro": "Chào mừng bạn đến với 0.8.6, Neve Update SP1. Ngắm Miro viết từng nét lời dịch trên nền phố đêm tuyết rơi.",
+      "miroSnow": {
+        "title": "Miro · Phố đêm tuyết rơi",
+        "description": "Dùng ánh đèn đường và tuyết rơi của Nebbia trong Miro hoặc bật nền trong suốt để dùng hình nền riêng."
+      },
+      "miroTranslation": {
+        "title": "Miro · Viết tay lời dịch",
+        "description": "Hoán đổi lời gốc và bản dịch để viết từng nét lời dịch ở dòng chính và hiện lời gốc bên dưới. Dòng chưa có bản dịch vẫn hiện lời gốc."
+      },
+      "miroColors": {
+        "title": "Miro · Màu giấy",
+        "description": "Tô màu từ khóa và điều chỉnh mức độ áp dụng màu chủ đề cho giấy, gợn sóng và chữ. Gợn sóng chuyển động nhẹ nhàng hơn theo nhạc."
+      },
+      "nebbiaGlass": {
+        "title": "Nebbia · Kính mờ",
+        "description": "Khi viết tay trực tiếp, nền vẫn mờ nhưng không còn vệt lau và giọt nước. Điều chỉnh độ đậm của sương để thay đổi độ mờ."
+      },
+      "modPreview": {
+        "title": "Chợ mod · Xem trước",
+        "description": "Phần mô tả mod hỗ trợ hình ảnh và bảng. Nếu có ảnh xem trước, hãy mở thẻ xem trước để xem ảnh lớn hơn."
+      }
+    },
+    "v0_8_5": {
+      "intro": "Chào mừng bạn đến với 0.8.5, Neve Update. Ngắm lời bài hát hiện lên từng nét trong đêm tuyết và chỉnh thời gian từng từ trong trình chỉnh sửa FIA tích hợp.",
+      "fiaEditor": {
+        "title": "Trình chỉnh sửa lời bài hát FIA",
+        "description": "Kéo các từ trên dòng thời gian để căn giờ, lặp lại từng câu và sửa lời gốc hoặc bản dịch. Áp dụng thay đổi cho bài đang phát hoặc mở tệp .fia và lưu một bản sao đã chỉnh sửa."
+      },
+      "miro": {
+        "title": "Miro · Lời bài hát viết tay",
+        "description": "Những đường mảnh trôi trên nền giấy màu ấm ban ngày và nền xanh lam ban đêm. Lời bài hát hiện ra từng nét theo giọng hát. Bạn có thể hiển thị cả bản dịch và phiên âm Latinh."
+      },
+      "handwriting": {
+        "title": "Lời bài hát viết tay",
+        "description": "Bật Nét chữ viết tay trong Classic, Partita, Fume hoặc Cadenza để chữ Hán và kana được viết theo giọng hát. Nebbia cũng có thể viết theo phông chữ bạn chọn. Tạo nét mới cần có WebGPU."
+      },
+      "snowRide": {
+        "title": "Nebbia · Viết trực tiếp và tuyết đêm",
+        "description": "Nhấn biểu tượng bút bên phải để bật Viết trực tiếp, bỏ qua lớp kính mờ và giọt nước. Tắt để khôi phục cài đặt cũ. Bật Xe Lướt Tuyết ở Phố tuyết rơi. Sau khi phân tích bài hát, tuyết rơi theo độ lớn của giọng hát và xe buýt nảy theo nhịp trống kick."
+      },
+      "localCovers": {
+        "title": "Ảnh bìa cho nhạc cục bộ",
+        "description": "Bài hát thiếu ảnh bìa có thể dùng ảnh bìa album. Khi đối sánh cả thư mục, bạn có thể thay ảnh bìa cục bộ bằng ảnh trực tuyến. Mặc định Folia kiểm tra tên album nếu có. Bạn có thể khôi phục ảnh gốc."
+      },
+      "remotePlayback": {
+        "title": "Spotify Connect",
+        "description": "Bật Connect ở chế độ phát tiêu chuẩn của Spotify để xem và điều khiển Folia từ điện thoại hoặc thiết bị khác. Tính năng này mặc định tắt và chưa hỗ trợ chế độ Soloist."
+      },
+      "windowsMedia": {
+        "title": "Điều khiển đa phương tiện trên Windows",
+        "description": "Cho phép Folia tự đăng ký điều khiển đa phương tiện trong Cài đặt → Desktop rồi khởi động lại. Bạn có thể chọn kích thước ảnh bìa và dùng phím đa phương tiện ngay cả khi xuất HiFi độc quyền."
       }
     },
     "v0_8_4": {

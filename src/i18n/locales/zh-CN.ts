@@ -1447,6 +1447,8 @@ export default {
       "smart-beat-on": { "title": "智能动感模式：开启", "description": "开启智能动感模式（商籁、镜台按节拍，时计按鼓点驱动画面），没分析过的歌当场分析" },
       "visualizer-tempera": { "title": "切换到可视化：凝彩", "description": "切换到凝彩色块 PV 可视化" },
       "visualizer-lumiere": { "title": "切换到可视化：绘光", "description": "切换到绘光舞台光 PV 可视化" },
+      "visualizer-miro": { "title": "米偌", "description": "切换到米偌，在流动的细线上方逐笔写出歌词" },
+      "visualizer-nebbia-direct-write": { "title": "雾笺 · 直接手写", "description": "在柔焦玻璃上逐笔写出歌词，保留背景模糊，不显示擦痕和水滴。关闭后恢复原来的玻璃和出入场效果。" },
       "visualizer-nebbia": { "title": "切换到可视化：雾笺", "description": "切换到雾笺：在起雾的公交车窗上写歌词" },
       "visualizer-metaphor": { "title": "切换到可视化：隐喻", "description": "切换到隐喻：融球、半调网点和颗粒组成的歌词，镜头硬切" },
       "visualizer-hanabi": { "title": "切换到可视化：花火", "description": "切换到花火烟花歌词 PV 可视化" },
@@ -1582,6 +1584,7 @@ export default {
     "visualizerSonnet": "商籁",
     "visualizerTempera": "凝彩",
     "visualizerLumiere": "绘光",
+    "visualizerMiro": "米偌",
     "visualizerNebbia": "雾笺",
     "visualizerMetaphor": "隐喻",
     "visualizerHanabi": "花火",
@@ -1771,6 +1774,49 @@ export default {
     "extraRomanization": "罗马音",
     "nothingSelected": "至少选一个范围和一种格式"
   },
+  "fia": {
+    "external": "编辑外部 FIA 文件",
+    "fileHint": "拖入或选择 .fia 文件，修改后另存副本，不影响当前歌曲。",
+    "pick": "选择 .fia 文件",
+    "temporary": "只应用到这次播放",
+    "edit": "修改整句内容",
+    "wordText": "词块内容",
+    "addTranslation": "添加译文",
+    "loop": "单句循环",
+    "zoom": "时间轴缩放",
+    "guide": "拖时间数字定位，拖短刻度平移，拖词块两端校时",
+    "follow": "跟随播放",
+    "head": "播放位置",
+    "timeline": "时间轴",
+    "from": "开始",
+    "to": "结束",
+    "done": "完成",
+    "audio": "加载试听音频",
+    "title": "FIA 歌词编辑器",
+    "hint": "在时间轴上试听、逐字校时或修改歌词",
+    "failed": "无法打开歌词编辑器",
+    "drag": "拖两端校时，拖中间平移，点刻度试听",
+    "out": "缩小时间轴",
+    "in": "放大时间轴",
+    "keep": "继续编辑",
+    "discard": "放弃修改",
+    "download": "下载 .fia",
+    "apply": "应用到本曲",
+    "applyFailed": "未能应用歌词。草稿已保留，可以重试或下载 .fia 文件。",
+    "applyHint": "应用会替换本曲已导入的歌词。",
+    "switched": "歌曲已切换，仍可下载草稿。",
+    "pause": "暂停",
+    "play": "播放",
+    "listen": "从选区前试听",
+    "locate": "定位当前句",
+    "undo": "撤销",
+    "redo": "重做",
+    "line": "整句",
+    "start": "开始（毫秒）",
+    "end": "结束（毫秒）",
+    "text": "原文（修改会重新估算本句逐字时间）",
+    "translation": "译文"
+  },
   "lyricFile": {
     "button": "导入 / 导出歌词",
     "title": "歌词文件",
@@ -1902,6 +1948,7 @@ export default {
       "needsFoliaNote": "这个模组需要 Folia {{range}}，请先更新 Folia。",
       "rangeOverriddenDetail": "它声明只支持 Folia {{range}}，是你手动放行加载的。可以在「更多操作」里撤销。",
       "tabReadme": "说明",
+    "tabPreview": "预览图",
       "tabSettings": "设置",
       "tabPermissions": "权限与兼容",
       "tabRuntime": "运行状态",
@@ -2662,6 +2709,18 @@ export default {
     "openCommandPaletteQueue": "直接打开命令面板队列",
     "browserFullscreen": "全屏",
     "madeBy": "项目：",
+    "contributors": "贡献者",
+    "contributorFind": "找到这位贡献者",
+    "contributorDone": "全部点亮，感谢每一位贡献者！",
+    "contributorReplay": "再玩一次",
+    "contributorProfile": "打开 {{name}} 的主页",
+    "contributorList": "贡献者名单",
+    "contributorSearch": "搜索昵称或 GitHub 账号",
+    "contributorLocate": "定位 {{name}} 的头像",
+    "contributorLocateHint": "双击头像，提示位置",
+    "contributorHint": "拖动找头像，双击墙上头像查看主页",
+    "contributorMiss": "再找找",
+    "contributorProgress": "已点亮 {{found}} / {{total}}",
     "joinCommunity": "加入社区",
     "communityDiscord": "Discord 社区",
     "communityDiscordHint": "打开邀请链接",
@@ -4024,6 +4083,9 @@ export default {
     "nebbiaLayoutsHint": "每句在打开的构图里挑最合适的一种；实在放不下的长句仍按三行摆。",
     "nebbiaJitter": "手写歪斜",
     "nebbiaWarp": "手写变形",
+    "nebbiaDirectWrite": "直接手写",
+    "nebbiaDirectWriteHint": "在柔焦玻璃上逐笔写出歌词，保留背景模糊，不显示擦痕和水滴。关闭后恢复原来的玻璃和出入场效果。",
+    "nebbiaDirectFade": "淡出",
     "nebbiaCredits": "片尾写曲名和歌手",
     "nebbiaCreditsHint": "最后一句唱完后，在玻璃正中手写出曲名，下面写歌手，一直留到歌曲结束。",
     "nebbiaLayout_ribbon": "横条",
@@ -4109,6 +4171,15 @@ export default {
     "lumiereHideTrailsHint": "隐藏所有歌词换位的轨迹线，包括纵横交错和横竖切换。字仍沿原路径飞行，轨迹过渡照常生效。",
     "lumiereSeamlessTransitions": "轨迹过渡",
     "lumiereSeamlessTransitionsHint": "轨迹过渡：段落之间也像段内换镜头一样在同一束光里交接（光束摆到新角度、线稿擦除重描、字沿轨迹飞到新位置），不再熄灯、闪白或交叉渐变。「所有换位都走轨迹线」让字在每次换行时都沿曲线飞行；是否显示轨迹线由「隐藏轨迹线」决定。",
+    "miroSnowNight": "雾笺 · 雪夜街道",
+    "miroSnowNightHint": "用轻量版雾笺街景和飘雪替换纸面。与背景透明互斥，播放页透明时透出桌面。",
+    "miroSwapTranslation": "主歌词与译文互换",
+    "miroSwapTranslationHint": "逐笔书写译文，原文放在下方。没有译文的行照常书写原文。",
+    "miroTransparent": "背景透明",
+    "miroTransparentHint": "隐藏米偌的纸面和波纹，显示所选背景。播放页透明时透出桌面。",
+    "miroKeywordColors": "关键字着色",
+    "miroThemeColorMix": "主题色占比",
+    "miroThemeColorMixHint": "0% 使用米偌原色，100% 让纸面、波纹、歌词和字幕跟随主题。",
     "lumiereThemeColorMix": "主题色占比",
     "lumiereThemeColorMixHint": "主题色占比：0 是绘光原本的香槟金光；调高后光束、烟雾与线稿跟随主题强调色，点亮的字跟随主色，未唱的字跟随次色。",
     "lumiereKeywordColors": "关键字着色",
@@ -4481,6 +4552,13 @@ export default {
     "cacheClearing": "清除中...",
     "aiServiceProviders": "服务商与密钥",
     "aiServiceDesc": "这一份接口设置对所有 AI 功能生效：AI 主题生成，以及之后用到 AI 的地方都读它。",
+    "settingsHeadingAiThemeDecorations": "歌词装饰",
+    "aiThemeDecorations": "关键词着色与歌词图标",
+    "aiThemeDecorationsDesc": "控制关键词着色和主题图标显示。关闭后歌词不再按关键词着色，也不显示主题图标；已保存主题的内容不受影响。",
+    "aiThemeWordColors": "关键词着色",
+    "aiThemeWordColorsDesc": "按关键词给歌词着色。",
+    "aiThemeLyricsIcons": "歌词图标",
+    "aiThemeLyricsIconsDesc": "在歌词旁显示主题图标。",
     "aiProvider": "AI 供应商",
     "useSystemProxyAI": "为AI使用系统代理",
     "useSystemProxyAIDesc": "仅将AI相关的网络请求通过系统代理路由。",
@@ -4976,6 +5054,60 @@ export default {
       "qqPrivatePlaylists": {
         "title": "QQ 音乐不公开歌单",
         "description": "登录后，自己创建的不公开歌单也能读取歌曲，并支持真正的分页加载。自建后端需要升级到 qq-music-api 3.1.2 或更新版本；旧后端会自动回退，读不到时会明确提示「不是公开歌单」，不再静默显示为空。"
+      }
+    },
+    "v0_8_6": {
+      "intro": "欢迎来到 0.8.6「Neve Update SP1」。在米偌的雪夜里，看译文跟着歌声一笔一画写出。",
+      "miroSnow": {
+        "title": "米偌 · 雪夜街道",
+        "description": "开启「雾笺 · 雪夜街道」，让街灯和飘雪映在歌词背后。也可以开启「背景透明」，搭配自己选择的背景。"
+      },
+      "miroTranslation": {
+        "title": "米偌 · 译文手写",
+        "description": "开启「主歌词与译文互换」，译文逐笔写在主行，原文显示在下方。没有译文的行仍然书写原文。"
+      },
+      "miroColors": {
+        "title": "米偌 · 纸面配色",
+        "description": "开启关键字着色，或调节主题色占比，让纸面、波纹和文字跟随主题。波纹随音乐起伏得更自然。"
+      },
+      "nebbiaGlass": {
+        "title": "雾笺 · 柔焦玻璃",
+        "description": "直接手写时保留背景模糊，隐藏擦痕和水滴。调节「雾气浓度」就能改变背景的朦胧程度。"
+      },
+      "modPreview": {
+        "title": "模组市场 · 图文预览",
+        "description": "模组说明可以显示配图和表格。模组提供预览图时，切到「预览图」就能查看大图。"
+      }
+    },
+    "v0_8_5": {
+      "intro": "欢迎来到 0.8.5「Neve Update」。看歌词在雪夜的车窗上一笔一画写出，也可以打开内置 FIA 歌词编辑器，亲手调整每个字落下的时间。",
+      "fiaEditor": {
+        "title": "FIA 歌词编辑器",
+        "description": "在时间轴上拖动词块校时，单句循环试听，直接修改原文和译文。可以应用到当前歌曲，也可以打开外部 .fia 文件，编辑后另存副本。"
+      },
+      "miro": {
+        "title": "米偌 · 手写歌词",
+        "description": "白天是暖色纸面，夜晚换成蓝色。细线缓缓流动，歌词跟着歌声一笔一画写出，可同时显示译文和罗马音。"
+      },
+      "handwriting": {
+        "title": "歌词一笔一画写出来",
+        "description": "在流光、云阶、浮名和心象中开启「手写笔画」，汉字和假名会跟着歌声逐笔写出。雾笺也能按你选择的字体书写。生成新笔画需要 WebGPU。"
+      },
+      "snowRide": {
+        "title": "雾笺 · 直接手写与雪夜街道",
+        "description": "点右侧笔形按钮开启「直接手写」，跳过雾窗和水滴，关闭后恢复原设置。在「雪夜街道」开启「风雪行车」，歌曲分析完成后，雪量随人声变化，公交车随底鼓颠簸。"
+      },
+      "localCovers": {
+        "title": "批量整理本地封面",
+        "description": "缺少封面的歌曲可以显示同专辑的封面。批量匹配文件夹时可选择用在线封面替换本地封面，已有专辑名时默认核对专辑名，替换后也能还原。"
+      },
+      "remotePlayback": {
+        "title": "Spotify Connect",
+        "description": "在 Spotify 标准播放模式下开启 Connect，就能在手机等设备上查看和遥控 Folia 的播放。默认关闭，Soloist 模式暂不支持。"
+      },
+      "windowsMedia": {
+        "title": "Windows 系统媒体控制",
+        "description": "在「设置 → 桌面」开启「由 Folia 自己登记系统媒体控制」，重启后生效。可以选择系统显示的封面尺寸，HiFi 独占输出时也能使用媒体键。"
       }
     },
     "v0_8_4": {

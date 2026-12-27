@@ -1447,6 +1447,8 @@ export default {
       "smart-beat-on": { "title": "Smart beat mode: On", "description": "Turn the beat effects on (Sonnet and Diorama on the beats, Pendolo on the drums), analysing a track not analysed yet" },
       "visualizer-tempera": { "title": "Visualizer: Tempera", "description": "Switch to the Tempera color-block lyric PV" },
       "visualizer-lumiere": { "title": "Visualizer: Lumiere", "description": "Switch to the Lumiere stage-light lyric PV" },
+      "visualizer-miro": { "title": "Miro", "description": "Switch to Miro for handwritten lyrics over flowing lines" },
+      "visualizer-nebbia-direct-write": { "title": "Nebbia · Direct handwriting", "description": "Write crisp lyrics over frosted glass without wipe marks or droplets. Turn off to restore the glass and transitions." },
       "visualizer-nebbia": { "title": "Visualizer: Nebbia", "description": "Switch to Nebbia, lyrics written on a fogged-up bus window" },
       "visualizer-metaphor": { "title": "Visualizer: Metaphor", "description": "Switch to Metaphor, lyrics of fusing ink, halftone and grain, cut hard between cameras" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Switch to the Hanabi fireworks lyric PV" },
@@ -1582,6 +1584,7 @@ export default {
     "visualizerSonnet": "Sonnet",
     "visualizerTempera": "Tempera",
     "visualizerLumiere": "Lumiere",
+    "visualizerMiro": "Miro",
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerHanabi": "Hanabi",
@@ -1771,6 +1774,49 @@ export default {
     "extraRomanization": "Romanization",
     "nothingSelected": "Pick at least one source and one format"
   },
+  "fia": {
+    "external": "Edit an external FIA file",
+    "fileHint": "Drop or choose a .fia file and save a copy without changing the current song.",
+    "pick": "Choose .fia file",
+    "temporary": "Apply for this playback only",
+    "edit": "Edit entire line",
+    "wordText": "Word text",
+    "addTranslation": "Add translation",
+    "loop": "Loop current line",
+    "zoom": "Timeline zoom",
+    "guide": "Drag timestamps to seek, ticks to pan, or edges to trim",
+    "follow": "Follow playback",
+    "head": "Playhead",
+    "timeline": "Timeline",
+    "from": "Start",
+    "to": "End",
+    "done": "Done",
+    "audio": "Load preview audio",
+    "title": "FIA lyric editor",
+    "hint": "Preview, retime words and edit lyrics on a timeline",
+    "failed": "Could not open lyric editor",
+    "drag": "Drag edges to trim, drag the middle to move, click the ruler to listen",
+    "out": "Zoom out",
+    "in": "Zoom in",
+    "keep": "Keep editing",
+    "discard": "Discard changes",
+    "download": "Download .fia",
+    "apply": "Apply to song",
+    "applyFailed": "Could not apply lyrics. Your draft is still here. Retry or download the .fia file.",
+    "applyHint": "Applying replaces the song’s imported lyrics.",
+    "switched": "Song changed. You can still download this draft.",
+    "pause": "Pause",
+    "play": "Play",
+    "listen": "Preview from just before selection",
+    "locate": "Locate current line",
+    "undo": "Undo",
+    "redo": "Redo",
+    "line": "Whole line",
+    "start": "Start (ms)",
+    "end": "End (ms)",
+    "text": "Lyrics (editing re-estimates word times for this line)",
+    "translation": "Translation"
+  },
   "lyricFile": {
     "button": "Import / export lyrics",
     "title": "Lyric file",
@@ -1902,6 +1948,7 @@ export default {
       "needsFoliaNote": "This mod needs Folia {{range}}. Update Folia first.",
       "rangeOverriddenDetail": "It says it supports Folia {{range}} only; you let it load anyway. You can stop that under More actions.",
       "tabReadme": "Details",
+    "tabPreview": "Preview",
       "tabSettings": "Settings",
       "tabPermissions": "Permissions",
       "tabRuntime": "Status",
@@ -2662,6 +2709,18 @@ export default {
     "openCommandPaletteQueue": "Open queue in command palette",
     "browserFullscreen": "Fullscreen",
     "madeBy": "Project:",
+    "contributors": "Contributors",
+    "contributorFind": "Find this contributor",
+    "contributorDone": "All lit up! Thanks to every contributor.",
+    "contributorReplay": "Play again",
+    "contributorProfile": "Open {{name}}’s profile",
+    "contributorList": "Contributor list",
+    "contributorSearch": "Search by name or GitHub handle",
+    "contributorLocate": "Locate {{name}} on the wall",
+    "contributorLocateHint": "Double-click for a hint",
+    "contributorHint": "Drag to explore. Double-click a tile to view a profile.",
+    "contributorMiss": "Keep looking",
+    "contributorProgress": "{{found}} / {{total}} lit up",
     "joinCommunity": "Join the community",
     "communityDiscord": "Discord server",
     "communityDiscordHint": "Open the invite link",
@@ -4024,6 +4083,9 @@ export default {
     "nebbiaLayoutsHint": "Each line takes the best fit among the compositions that are on; a line too long for any still goes in three rows.",
     "nebbiaJitter": "Handwriting tilt",
     "nebbiaWarp": "Handwriting warp",
+    "nebbiaDirectWrite": "Direct handwriting",
+    "nebbiaDirectWriteHint": "Write crisp lyrics over frosted glass without wipe marks or droplets. Turn off to restore the glass and transitions.",
+    "nebbiaDirectFade": "Fade out",
     "nebbiaCredits": "Write the title at the end",
     "nebbiaCreditsHint": "After the last line, the song title is written in the middle of the glass with the artist below, and stays until the song ends.",
     "nebbiaLayout_ribbon": "Ribbon",
@@ -4109,6 +4171,15 @@ export default {
     "lumiereHideTrailsHint": "Hides every lyric trajectory line, including crossed layouts and orientation changes. Lyrics keep flying along the same paths and seamless transitions keep working.",
     "lumiereSeamlessTransitions": "Seamless transitions",
     "lumiereSeamlessTransitionsHint": "Seamless transitions: paragraph changes hand over inside the same light, like shot changes within a paragraph (beams swing to the new angle, line art redraws, lyrics fly to their new places) instead of a blackout, flare or cross-fade. Trace every move makes lyrics fly on every line change; Hide trajectory lines controls whether their trails are visible.",
+    "miroSnowNight": "Nebbia · Snowy street",
+    "miroSnowNightHint": "Replace the paper with a lightweight snowy street. This turns off transparent background. A transparent player still shows the desktop.",
+    "miroSwapTranslation": "Swap lyrics and translation",
+    "miroSwapTranslationHint": "Write the translation stroke by stroke with the original below. Lines without a translation keep the original.",
+    "miroTransparent": "Transparent background",
+    "miroTransparentHint": "Hide the paper and waves to show the selected background, or the desktop when the player is transparent.",
+    "miroKeywordColors": "Keyword colours",
+    "miroThemeColorMix": "Theme colour share",
+    "miroThemeColorMixHint": "0% keeps Miro’s original colours. At 100%, the paper, waves, lyrics and subtitles follow the theme.",
     "lumiereThemeColorMix": "Theme colour share",
     "lumiereThemeColorMixHint": "Theme colour share: 0 keeps Lumiere's own champagne-gold light; higher values tint beams, smoke and line art with the theme accent, lit lyrics with the primary colour and unsung lyrics with the secondary colour.",
     "lumiereKeywordColors": "Keyword colours",
@@ -4481,6 +4552,13 @@ export default {
     "cacheClearing": "Clearing...",
     "aiServiceProviders": "Provider and key",
     "aiServiceDesc": "Applies to every AI feature: AI theme generation and whatever asks for AI later.",
+    "settingsHeadingAiThemeDecorations": "Lyric decorations",
+    "aiThemeDecorations": "Keyword colors and lyric icons",
+    "aiThemeDecorationsDesc": "Turn keyword coloring and theme icons on or off. The saved theme keeps its colors and icons when this is off.",
+    "aiThemeWordColors": "Keyword coloring",
+    "aiThemeWordColorsDesc": "Color lyrics by keyword.",
+    "aiThemeLyricsIcons": "Lyric icons",
+    "aiThemeLyricsIconsDesc": "Show theme icons beside the lyrics.",
     "aiProvider": "AI Provider",
     "useSystemProxyAI": "Use System Proxy for AI",
     "useSystemProxyAIDesc": "Route strictly AI requests through system proxy.",
@@ -4976,6 +5054,60 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Private QQ Music Playlists",
         "description": "When signed in, your own private playlists now load their songs, with real paging. Self-hosted backends must run qq-music-api 3.1.2 or later; older backends fall back automatically, and a playlist that cannot be read now says it is not public instead of silently showing as empty."
+      }
+    },
+    "v0_8_6": {
+      "intro": "Welcome to 0.8.6, Neve Update SP1. Watch Miro write translated lyrics stroke by stroke over a snowy street.",
+      "miroSnow": {
+        "title": "Miro · Snowy street",
+        "description": "Bring Nebbia’s streetlights and falling snow to Miro, or turn on background transparency to use your own backdrop."
+      },
+      "miroTranslation": {
+        "title": "Miro · Handwritten translations",
+        "description": "Swap the lyrics and translation to write the translation on the main line with the original below. Lines without a translation keep the original text."
+      },
+      "miroColors": {
+        "title": "Miro · Paper colors",
+        "description": "Highlight keywords and adjust how much of your theme colors the paper, ripples and text use. The ripples now respond more gently to the music."
+      },
+      "nebbiaGlass": {
+        "title": "Nebbia · Soft focus",
+        "description": "Direct handwriting keeps the background blurred without wipe marks or droplets. Adjust the mist to soften or sharpen the view."
+      },
+      "modPreview": {
+        "title": "Mod market · Previews",
+        "description": "Mod descriptions now display images and tables. Open the preview tab for a larger view when a preview is available."
+      }
+    },
+    "v0_8_5": {
+      "intro": "Welcome to 0.8.5, the Neve Update. Watch lyrics appear stroke by stroke on a snowy night, then fine-tune each word in the built-in FIA editor.",
+      "fiaEditor": {
+        "title": "FIA lyrics editor",
+        "description": "Drag words on the timeline to adjust their timing, loop a line and edit the lyrics or translation. Apply your changes to the current song or open an external .fia file and save an edited copy."
+      },
+      "miro": {
+        "title": "Miro · Handwritten lyrics",
+        "description": "Fine lines drift across warm paper by day and a blue background by night. Lyrics appear stroke by stroke in time with the vocals, with optional translation and romanization."
+      },
+      "handwriting": {
+        "title": "Handwritten lyrics",
+        "description": "Turn on Handwriting Strokes in Luminous, Partita, Fume or Mindscape to see Chinese characters and kana drawn in time with the vocals. Nebbia can follow your chosen font, too. Generating new strokes requires WebGPU."
+      },
+      "snowRide": {
+        "title": "Nebbia · Direct handwriting and snow",
+        "description": "Use the pen on the right to turn on Direct handwriting and skip the fogged glass and droplets. Turn it off to restore your settings. With Snow Ride on Snowy street, once the song is analysed, vocals control the snowfall and the bus bounces to the kick drum."
+      },
+      "localCovers": {
+        "title": "Cover art for local music",
+        "description": "Tracks without artwork can borrow their album cover. When matching a folder, you can replace local covers with online artwork. Folia checks existing album names by default, and you can restore the originals."
+      },
+      "remotePlayback": {
+        "title": "Spotify Connect",
+        "description": "Turn on Connect in standard Spotify playback mode to see and control playback in Folia from your phone or another device. It’s off by default and unavailable in Soloist mode."
+      },
+      "windowsMedia": {
+        "title": "Windows media controls",
+        "description": "Let Folia register its own media controls in Settings → Desktop, then restart. Choose the artwork size Windows shows and use media keys even with exclusive HiFi output."
       }
     },
     "v0_8_4": {
